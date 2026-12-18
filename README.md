@@ -1,0 +1,64 @@
+# PPdI-Explorer
+
+Question: **Can existing FDA-approved small molecules perturb the oligomerization equilibrium of functional bacterial protein?**
+
+This exploratory study covers five *Escherichia coli* proteins. It links 63 candidate positions to ten experimental structures and builds an inventory of 2,197 molecular structures cross-referenced with Drugs@FDA. These are two independent analyses. No compounds have been docked or experimentally tested for disruption.
+
+[Study guide and references](docs/study-guide.md) · [Contact report](reports/oligomer-contacts.html) · [Input data](data/README.md) · [Contributing](CONTRIBUTING.md)
+
+## Structural results
+
+At 5 Å, **60 of 63 candidate sites** contact another copy of the same protein in the primary structures. The numbers below are sites in contact divided by sites with coordinates. A site counts once even when multiple chains contact it.
+
+| Gene | UniProt | Primary structure | Comparison structure |
+| --- | --- | --- | --- |
+| *aceE* | P0AFG8 | [2G25](https://www.rcsb.org/structure/2G25) · 24/24 | [1L8A](https://www.rcsb.org/structure/1L8A) · 16/17 |
+| *acpS* | P24224 | [5VCB](https://www.rcsb.org/structure/5VCB) · 4/5 | [5VBX](https://www.rcsb.org/structure/5VBX) · 4/5 |
+| *asd* | P0A9Q9 | [1T4B](https://www.rcsb.org/structure/1T4B) · 2/2 | [1GL3](https://www.rcsb.org/structure/1GL3) · 2/2 |
+| *msbA* | P60752 | [7BCW](https://www.rcsb.org/structure/7BCW) · 16/18 | [5TV4](https://www.rcsb.org/structure/5TV4) · 3/18 |
+| *ribA* | P0A7I7 | [2BZ0](https://www.rcsb.org/structure/2BZ0) · 14/14 | [2BZ1](https://www.rcsb.org/structure/2BZ1) · 13/14 |
+
+The primary PDB entries came with the original site list. Comparison entries capture other experimental conditions. Seven AceE sites lack coordinates in 1L8A, and many MsbA side chains are incomplete in 5TV4. Contact counts alone cannot establish binding affinity or a drug effect.
+
+**Explore the results.** Open `reports/oligomer-contacts.html` in a local browser to switch between 4, 5 and 6 Å cutoffs and inspect each gene. The report works offline. The [site summary](results/contacts/site_contacts.csv) and [individual chain measurements](results/contacts/site_by_chain.csv) are available as CSV.
+
+## Analytical Pipeline
+
+The pilot was verified with Python 3.12 and NumPy 2.3.5. From the repository root, create a virtual environment with `python -m venv .venv`. Activate it with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS or Linux.
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/check_sites.py
+python scripts/render_report.py
+python -m unittest discover -s tests -v
+```
+
+The structural inputs are included in the project. The tests rebuild tables in a temporary directory and compare their SHA-256 digests with the [reference outputs](results/checksums.txt). The inventory test skips when the local compound inputs are absent.
+
+## Compound inventory
+
+Follow the [drug download instructions](data/README.md#drug-snapshots) before running the commands below. This step only needs the Python standard library.
+
+```sh
+python scripts/build_inventory.py
+python -m unittest discover -s tests -v
+```
+
+| Local file in `results/compounds/` | Records | Definition |
+| --- | ---: | --- |
+| `drug_inventory.csv` | 2,197 | All source structures with application and ingredient evidence |
+| `application_linked.sdf` | 1,918 | Linked to an approved original submission |
+| `ingredient_matched.sdf` | 1,473 | Also matched an ingredient name on an Rx or OTC product |
+
+Counts refer to structure records. Stereoisomers, drug components and metabolites complicate interpretation. Application linkage does not establish approval of an individual structure. The SDF subsets retain the original chemistry and still require chemical review.
+
+## Working with the repository
+
+- `data/` contains the site selection, source snapshots, provenance and input hashes.
+- `scripts/` contains the analyses and HTML report generator.
+- `results/` holds reference outputs. Each analysis accepts `--output-dir` for exploratory runs.
+- `reports/` holds the standalone contact viewer.
+- `docs/` contains the scientific rationale, literature review and proposed experiments.
+- `tests/` checks site mapping, missing coordinates, contact counts and reproducibility.
+
+Git excludes the local drug snapshots, per-compound exports and historical pilot copies by default. See the [data guide](data/README.md) for attribution and reproducibility limits. No project license has been selected.
