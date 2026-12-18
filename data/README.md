@@ -1,0 +1,47 @@
+# Data and methods
+
+Paths are relative to the repository root. [Input checksums](source_checksums.txt) cover 22 files, including two optional drug tables and one additional PDB structure. The analyses read local data and do not contact external services.
+
+## Site selection
+
+[targets.csv](targets.csv) contains the five candidate lists supplied for this pilot. `pdb` denotes the original structure and `comparison` denotes a second structure of the same protein. The `sites` field uses semicolon-separated, one-based UniProt positions with the amino acid after the number. For example, `180H` is histidine 180. The original candidate selection method is unspecified. These lists cover selected positions only.
+
+## Structural sources
+
+- [RCSB Protein Data Bank](https://www.rcsb.org/) provided biological assembly 1, saved as `data/raw/pdb/<PDB>.pdb1.gz`. The download pattern is `https://files.rcsb.org/download/<PDB>.pdb1.gz`. The [study guide](../docs/study-guide.md) links the ten entries used. [1T4D](https://www.rcsb.org/structure/1T4D) is retained as an unused Asd reference.
+- [UniProtKB](https://www.uniprot.org/) provided the five *E. coli* K-12 reference sequences in `data/raw/uniprot/` via `https://rest.uniprot.org/uniprotkb/<accession>.fasta`. Credit the UniProt Consortium and cite the relevant PDB depositors when reusing these data. See the [UniProt licensing information](https://www.uniprot.org/help/license) and [wwPDB usage policy](https://www.wwpdb.org/about/usage-policies).
+
+### How a contact is counted
+
+For each selected residue on each target chain, find the shortest Euclidean distance between a heavy atom of that residue and a heavy atom on another copy of the same protein. A site qualifies at a given cutoff when at least one copy meets the inclusive threshold. Test full-precision distances before rounding. The number of qualifying sites in a structure is the number of rows whose corresponding `within` count is positive.
+
+- The parser keeps positive-occupancy atoms with blank or A alternate locations. It excludes waters, hydrogen and deuterium, and treats MSE as methionine.
+- A constant offset aligns observed Cα residues to the reference sequence. AceE PDB positions are one below UniProt positions. The 1T4B construct has K2Q.
+- The two 2BZ1 MODEL records represent separate assembly copies. In 5VCB, chains d, e and f are holo-ACP partners and are excluded from AcpS self-contacts.
+- A missing residue has no measured distance. Partial atom coverage can make the shortest observed distance longer. The primary and comparison structures do not constitute a controlled drug experiment.
+
+### Output fields
+
+| Table | Unit of observation | Fields |
+| --- | --- | --- |
+| [site_contacts.csv](../results/contacts/site_contacts.csv) | One candidate position | `primary_` and `comparison_` columns give PDB positions, observed and partial copy counts, closest and farthest distances, and the number of copies within each cutoff. Blank counts denote unresolved sites. |
+| [site_by_chain.csv](../results/contacts/site_by_chain.csv) | One position per structure and target chain | `homomer_A` is the closest intersubunit distance. `site_atom` and `partner_atom` identify the pair. `nearest_CA_CA_A` uses Cα only. `other_protein_A` measures proximity to ACP. `nonwater_hetero_A` can include ions or additives. |
+
+All distance columns ending in `_A` use ångströms. The script targets the deposited assemblies in this pilot. Check model, chain and numbering conventions before adding structures.
+
+## Drug snapshots
+
+The following downloads are local by default. Create the two indicated folders in a fresh checkout and keep the files under their original names.
+
+| Source | Destination | Required files |
+| --- | --- | --- |
+| [e-Drug3D, July 2026](https://chemoinfo.ipmc.cnrs.fr/edrug3d.html) | `data/raw/edrug3d/` | [e-Drug3D_2197.sdf](https://chemoinfo.ipmc.cnrs.fr/DOWNLOAD/MOLDB/e-Drug3D_2197.sdf) and [e-Drug3D_2197_RD.txt](https://chemoinfo.ipmc.cnrs.fr/DOWNLOAD/MOLDB/e-Drug3D_2197_RD.txt) |
+| [Drugs@FDA data files](https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files) | `data/raw/fda/` | `drugsatfda.zip` kept compressed. The pilot ZIP contains tables dated 2026-12-15. |
+
+The pharmacodynamics and pharmacokinetics downloads, `e-Drug3D_2197_PD.txt` and `e-Drug3D_2197_PK.txt`, are retained for reference. Neither enters the current calculation. The source collection is credited to Dominique Douguet and colleagues. See [Pihan et al.](https://doi.org/10.1093/bioinformatics/bts186) and [Douguet](https://doi.org/10.1021/acsmedchemlett.7b00462).
+
+The FDA download changes over time. The current file may differ from the pilot. Reproducing the exact inventory requires the matching snapshot, which may be unavailable from a live link. Compare checksums before interpreting changes. For a new snapshot, record its date and write exploratory output to `scratch/` with `python scripts/build_inventory.py --output-dir scratch/compounds`.
+
+The inventory joins application numbers to original submissions flagged AP. Rx and OTC status codes are 1 and 2. An ingredient match requires the e-Drug3D name to appear as a bounded phrase in the same product's active ingredient field. The example columns show one representative product. Use the e-Drug3D ID for joins because names and CAS identifiers can repeat. See the [five classification groups](../docs/study-guide.md#library-and-reproducibility).
+
+Review upstream terms before redistributing raw downloads or per-compound exports. The source and result manifests record the versions used without embedding these drug files in Git.
