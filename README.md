@@ -1,6 +1,6 @@
-# PPdI
+# PPdI-Explorer
 
-**Can existing small molecules change how bacterial protein subunits assemble?**
+Question: **Can existing FDA-approved small molecules perturb the oligomerization equilibrium of functional bacterial protein?**
 
 This exploratory study covers five *Escherichia coli* proteins. It links 63 candidate positions to ten experimental structures and builds an inventory of 2,197 molecular structures cross-referenced with Drugs@FDA. These are two independent analyses. No compounds have been docked or experimentally tested for disruption.
 
@@ -22,7 +22,7 @@ The primary PDB entries came with the original site list. Comparison entries cap
 
 **Explore the results.** Open `reports/oligomer-contacts.html` in a local browser to switch between 4, 5 and 6 Å cutoffs and inspect each gene. The report works offline. The [site summary](results/contacts/site_contacts.csv) and [individual chain measurements](results/contacts/site_by_chain.csv) are available as CSV.
 
-## Reproduce the structural analysis
+## Analytical Pipeline
 
 The pilot was verified with Python 3.12 and NumPy 2.3.5. From the repository root, create a virtual environment with `python -m venv .venv`. Activate it with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS or Linux.
 
@@ -35,7 +35,7 @@ python -m unittest discover -s tests -v
 
 The structural inputs are included in the project. The tests rebuild tables in a temporary directory and compare their SHA-256 digests with the [reference outputs](results/checksums.txt). The inventory test skips when the local compound inputs are absent.
 
-## Reproduce the compound inventory
+## Compound inventory
 
 Follow the [drug download instructions](data/README.md#drug-snapshots) before running the commands below. This step only needs the Python standard library.
 
