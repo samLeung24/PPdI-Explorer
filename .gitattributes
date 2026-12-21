@@ -6,3 +6,5 @@
 *.gz binary
 *.zip binary
 *.sdf -text
+# Treat whole-library replacements as binary diffs.
+/results/drug_structures/*.sdf -diff

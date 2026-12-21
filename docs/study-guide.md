@@ -53,6 +53,8 @@ All 63 UniProt identities matched. Across the five supplied structures, 54, 60 a
 
 ## Library and reproducibility
 
+For the downloadable structures, use the [curated 3D library](../results/drug_structures/README.md). Its selection rules and charge checks are separate from the original pilot inventory described below.
+
 The inventory combines the [e-Drug3D July 2026 release](https://chemoinfo.ipmc.cnrs.fr/edrug3d.html) from Dominique Douguet and colleagues with [Drugs@FDA](https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files) tables dated December 15, 2026 inside the ZIP. The source cutoff is 2,000 Da and includes peptides, metabolites, different stereoisomers and some components of combination products. [FDA marketing status](https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-glossary-terms) applies to products. A cross-reference does not establish approval or commercial availability of the isolated structure.
 
 | Inventory group | Structures | Meaning |

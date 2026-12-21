@@ -33,9 +33,15 @@ python scripts/render_report.py
 python -m unittest discover -s tests -v
 ```
 
-The structural inputs are included in the project. The tests rebuild tables in a temporary directory and compare their SHA-256 digests with the [reference outputs](results/checksums.txt). The inventory test skips when the local compound inputs are absent.
+The structural inputs are included in the project. The tests rebuild tables in a temporary directory and compare their SHA-256 digests with the [reference outputs](results/checksums.txt). They check the included 3D files in every checkout. The two compound rebuilds skip when their local inputs or dependencies are missing.
 
-## Compound inventory
+## 3D drug structures
+
+Start with [fda_rx_otc.sdf](results/drug_structures/fda_rx_otc.sdf). It contains **1,411 conformers for 1,252 drug names** matched to prescription or over-the-counter products in Drugs@FDA. [Discontinued products](results/drug_structures/fda_discontinued.sdf) account for another 419 structures. Both files open directly in an SDF reader.
+
+Search the [index](results/drug_structures/index.csv) by name, CAS, e-Drug3D ID or InChIKey. The [library guide](results/drug_structures/README.md) documents the 900 Da cutoff, peptide exclusions, charge corrections and how to rebuild the files. The July 2026 e-Drug3D release limits coverage. FDA approval applies to products, and one name can have multiple stereoisomers. [Upstream terms](https://chemoinfo.ipmc.cnrs.fr/Terms_of_Use.html) require attribution and a license for commercial use.
+
+## Pilot compound inventory
 
 Follow the [drug download instructions](data/README.md#drug-snapshots) before running the commands below. This step only needs the Python standard library.
 
@@ -61,4 +67,4 @@ Counts refer to structure records. Stereoisomers, drug components and metabolite
 - `docs/` contains the scientific rationale, literature review and proposed experiments.
 - `tests/` checks site mapping, missing coordinates, contact counts and reproducibility.
 
-Git excludes the local drug snapshots, per-compound exports and historical pilot copies by default. See the [data guide](data/README.md) for attribution and reproducibility limits. No project license has been selected.
+Git includes the curated 3D library and excludes the raw drug snapshots, pilot compound exports and historical pilot copies. See the [data guide](data/README.md) for attribution and reproducibility limits. No project license has been selected.

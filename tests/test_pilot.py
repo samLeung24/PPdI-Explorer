@@ -2,6 +2,9 @@
 
 import csv
 import hashlib
+import math
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -61,6 +64,55 @@ class PilotTests(unittest.TestCase):
                          "Install the local drug inputs listed in data/README.md")
     def test_inventory_rebuild(self):
         self.rebuild("build_inventory.py", "compounds")
+
+    def test_drug_structure_files(self):
+        """Check the distributed bundles even in a checkout without the raw snapshots."""
+        folder = ROOT / "results/drug_structures"
+        hashes = manifest("results/checksums.txt")
+        files = {"fda_rx_otc.sdf": (1411, {"Prescription", "Over-the-counter"}),
+                 "fda_discontinued.sdf": (419, {"Discontinued"})}
+        for name in [*files, "index.csv"]:
+            self.assertEqual(digest(folder / name), hashes[f"results/drug_structures/{name}"])
+        index = read_csv(folder / "index.csv")
+        self.assertEqual(len(index), 2197)
+        self.assertEqual(len({r["eDrug3D_ID"] for r in index}), 2197)
+        self.assertEqual(len({r["inchikey"] for r in index}), 2197)
+        for row in index:
+            self.assertEqual(bool(row["record"]), row["selection"] in files)
+        for name, (count, statuses) in files.items():
+            entries = [r for r in index if r["selection"] == name]
+            blocks = (folder / name).read_text(encoding="ascii").split("$$$$\n")
+            self.assertEqual(blocks.pop(), "")
+            self.assertEqual(len(blocks), count)
+            for i, (row, block) in enumerate(zip(entries, blocks, strict=True), 1):
+                self.assertEqual(int(row["record"]), i)
+                self.assertIn(row["marketing_status"], statuses)
+                self.assertRegex(row["application"], r"^A?NDA \d{6}$")
+                self.assertRegex(row["product"], r"^Product \d{3}$")
+                self.assertIn(row["match"], {"exact", "form", "alias"})
+                self.assertLess(float(row["mw"]), 900)
+                tags = dict(re.findall(r"^> <([^>]+)>\n([^\n]+)", block, re.M))
+                for field in ("eDrug3D_ID", "name", "inchikey", "application", "product",
+                              "marketing_status", "ingredient", "match", "mw", "charge_repair"):
+                    self.assertEqual(tags.get(field, ""), row[field])
+                lines = block.splitlines()
+                self.assertEqual(lines[1][20:22], "3D")
+                n = int(lines[3][:3])
+                xyz = [tuple(map(float, line.split()[:3])) for line in lines[4:4+n]]
+                self.assertEqual(len(set(xyz)), n)
+                self.assertTrue(all(math.isfinite(x) for point in xyz for x in point))
+                self.assertGreater(len({point[2] for point in xyz}), 1)
+
+    @unittest.skipUnless(all((ROOT / p).is_file() for p in DRUG_INPUTS[:2]) and
+                         (ROOT / "data/raw/fda/drugsatfda_2026-12-18.zip").is_file(),
+                         "Install the local inputs for the 3D library rebuild")
+    def test_drug_structure_rebuild(self):
+        if not shutil.which("node") or subprocess.run(
+            ["node", "-e", "require.resolve('@rdkit/rdkit')"], cwd=ROOT / "scripts",
+            stderr=subprocess.DEVNULL,
+        ).returncode:
+            self.skipTest("Install Node.js and @rdkit/rdkit to regenerate the 3D library")
+        self.rebuild("build_drug_structures.py", "drug_structures")
 
     def test_contact_counts(self):
         sites = read_csv(ROOT / "results/contacts/site_contacts.csv")

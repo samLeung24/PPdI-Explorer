@@ -1,6 +1,6 @@
 # Data and methods
 
-Paths are relative to the repository root. [Input checksums](source_checksums.txt) cover 22 files, including two optional drug tables and one additional PDB structure. The analyses read local data and do not contact external services.
+Paths are relative to the repository root. [Input checksums](source_checksums.txt) cover 23 files, including two FDA snapshots, two optional drug tables and one additional PDB structure. The analyses read local data and do not contact external services.
 
 ## Site selection
 
@@ -31,12 +31,13 @@ All distance columns ending in `_A` use ångströms. The script targets the depo
 
 ## Drug snapshots
 
-The following downloads are local by default. Create the two indicated folders in a fresh checkout and keep the files under their original names.
+The [curated 3D library](../results/drug_structures/README.md) is included in the repository. For a rebuild, create the two local input folders below. Preserve the pilot ZIP under its original name.
 
 | Source | Destination | Required files |
 | --- | --- | --- |
 | [e-Drug3D, July 2026](https://chemoinfo.ipmc.cnrs.fr/edrug3d.html) | `data/raw/edrug3d/` | [e-Drug3D_2197.sdf](https://chemoinfo.ipmc.cnrs.fr/DOWNLOAD/MOLDB/e-Drug3D_2197.sdf) and [e-Drug3D_2197_RD.txt](https://chemoinfo.ipmc.cnrs.fr/DOWNLOAD/MOLDB/e-Drug3D_2197_RD.txt) |
 | [Drugs@FDA data files](https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files) | `data/raw/fda/` | `drugsatfda.zip` kept compressed. The pilot ZIP contains tables dated 2026-12-15. |
+| [Drugs@FDA download](https://www.fda.gov/media/89850/download?attachment) | `data/raw/fda/` | `drugsatfda_2026-12-18.zip` for the curated library. Retrieved 2026-12-21, with tables dated 2026-12-17. The download URL changes content over time. |
 
 The pharmacodynamics and pharmacokinetics downloads, `e-Drug3D_2197_PD.txt` and `e-Drug3D_2197_PK.txt`, are retained for reference. Neither enters the current calculation. The source collection is credited to Dominique Douguet and colleagues. See [Pihan et al.](https://doi.org/10.1093/bioinformatics/bts186) and [Douguet](https://doi.org/10.1021/acsmedchemlett.7b00462).
 
@@ -44,4 +45,4 @@ The FDA download changes over time. The current file may differ from the pilot. 
 
 The inventory joins application numbers to original submissions flagged AP. Rx and OTC status codes are 1 and 2. An ingredient match requires the e-Drug3D name to appear as a bounded phrase in the same product's active ingredient field. The example columns show one representative product. Use the e-Drug3D ID for joins because names and CAS identifiers can repeat. See the [five classification groups](../docs/study-guide.md#library-and-reproducibility).
 
-Review upstream terms before redistributing raw downloads or per-compound exports. The source and result manifests record the versions used without embedding these drug files in Git.
+The SDF and registration table downloaded again on 2026-12-21 matched the pilot hashes. Raw downloads and the original `results/compounds/` exports stay local. The [library guide](../results/drug_structures/README.md) records attribution and reuse conditions for the curated files.
