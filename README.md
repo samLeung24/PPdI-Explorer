@@ -1,14 +1,12 @@
 # PPdI-Explorer
 
-Question: **Can existing FDA-approved small molecules perturb the oligomerization equilibrium of functional bacterial protein?**
-
 This exploratory study covers five *Escherichia coli* proteins. It maps 63 candidate positions onto ten experimental structures, examines pockets in five RibA and Asd dimers and inventories 2,197 molecular structures cross-referenced with Drugs@FDA. No compounds have been docked or experimentally tested for disruption.
 
 [Study guide and references](docs/study-guide.md) · [Contact report](reports/oligomer-contacts.html) · [Input data](data/README.md) · [Contributing](CONTRIBUTING.md)
 
 ## Structural results
 
-At 5 Å, **60 of 63 candidate sites** contact another copy of the same protein in the primary structures. The numbers below are sites in contact divided by sites with coordinates. A site counts once even when multiple chains contact it.
+With 5 Å cut-off, **60 of 63 candidate sites** contact another copy of the same protein in the primary structures. The numbers below are sites in contact divided by sites with coordinates. A site counts once even when multiple chains contact it.
 
 | Gene | UniProt | Primary structure | Comparison structure |
 | --- | --- | --- | --- |
@@ -39,13 +37,13 @@ python scripts/render_report.py
 python -m unittest discover -s tests -v
 ```
 
-The structural inputs are included in the project. The tests rebuild tables in a temporary directory and compare their SHA-256 digests with the [reference outputs](results/checksums.txt). They check the included 3D files in every checkout. The two compound rebuilds skip when their local inputs or dependencies are missing.
+The structural inputs are included in the project. The tests compare SHA-256 digests against separate manifests for [processed drug data](data/processed/checksums.txt) and [contact results](results/checksums.txt). They check the included 3D files in every checkout and rebuild files in a temporary directory. The two compound rebuilds skip when their local inputs or dependencies are missing.
 
 ## 3D drug structures
 
-Start with [fda_rx_otc.sdf](results/drug_structures/fda_rx_otc.sdf). It contains **1,411 conformers for 1,252 drug names** matched to prescription or over-the-counter products in Drugs@FDA. [Discontinued products](results/drug_structures/fda_discontinued.sdf) account for another 419 structures. Both files open directly in an SDF reader.
+Start with [fda_rx_otc.sdf](data/processed/drug_structures/fda_rx_otc.sdf). It contains **1,411 conformers for 1,252 drug names** matched to prescription or over-the-counter products in Drugs@FDA. [Discontinued products](data/processed/drug_structures/fda_discontinued.sdf) account for another 419 structures. Both files open directly in an SDF reader.
 
-Search the [index](results/drug_structures/index.csv) by name, CAS, e-Drug3D ID or InChIKey. The [library guide](results/drug_structures/README.md) documents the 900 Da cutoff, peptide exclusions, charge corrections and how to rebuild the files. The July 2026 e-Drug3D release limits coverage. FDA approval applies to products, and one name can have multiple stereoisomers. [Upstream terms](https://chemoinfo.ipmc.cnrs.fr/Terms_of_Use.html) require attribution and a license for commercial use.
+Search the [index](data/processed/drug_structures/index.csv) by name, CAS, e-Drug3D ID or InChIKey. The [library guide](data/processed/drug_structures/README.md) documents the 900 Da cutoff, peptide exclusions, charge corrections and how to rebuild the files. The July 2026 e-Drug3D release limits coverage. FDA approval applies to products, and one name can have multiple stereoisomers. [Upstream terms](https://chemoinfo.ipmc.cnrs.fr/Terms_of_Use.html) require attribution and a license for commercial use.
 
 ## Pilot compound inventory
 
@@ -56,7 +54,7 @@ python scripts/build_inventory.py
 python -m unittest discover -s tests -v
 ```
 
-| Local file in `results/compounds/` | Records | Definition |
+| Local file in `data/processed/compounds/` | Records | Definition |
 | --- | ---: | --- |
 | `drug_inventory.csv` | 2,197 | All source structures with application and ingredient evidence |
 | `application_linked.sdf` | 1,918 | Linked to an approved original submission |
@@ -66,10 +64,10 @@ Counts refer to structure records. Stereoisomers, drug components and metabolite
 
 ## Working with the repository
 
-- `data/` contains the site selection, source snapshots, provenance and input hashes.
-- `data/processed/pockets/` contains the prepared dimers and P2Rank dataset.
+- `data/` contains the site selection, provenance and input hashes. Source snapshots live in `data/raw/`.
+- `data/processed/` contains the local pilot inventory in `compounds/`, the curated 3D library in `drug_structures/` and the prepared dimers in `pockets/`.
 - `scripts/` contains the analyses, report generators and HTML templates.
-- `results/` holds reference outputs, including the contact and pocket tables. Each analysis accepts `--output-dir` for exploratory runs.
+- `results/` holds contact and pocket results and their checksums. Each analysis accepts `--output-dir` for exploratory runs.
 - `reports/` holds the standalone contact and pocket viewers.
 - `docs/` contains the scientific rationale, literature review and proposed experiments.
 - `tests/` checks site mapping, missing coordinates, contact counts and reproducibility.
