@@ -1,6 +1,6 @@
 # Data and methods
 
-Paths are relative to the repository root. [Input checksums](source_checksums.txt) cover 23 files, including two FDA snapshots, two optional drug tables and one additional PDB structure. [Processed data checksums](processed/checksums.txt) cover the prepared dimers and dataset. [Results checksums](../results/checksums.txt) cover the drug data, two contact tables and 14 pocket tables. The mutable FTMap job status is excluded from the checksums. Rebuilding the reports from the saved data works offline.
+Paths are relative to the repository root. [Input checksums](source_checksums.txt) cover 23 files, including two FDA snapshots, two optional drug tables and one additional PDB structure. [Processed data checksums](processed/checksums.txt) cover the pilot inventory, curated library and prepared dimers. [Results checksums](../results/checksums.txt) cover the two contact tables and 14 pocket tables. The mutable FTMap job status is excluded from the checksums. Rebuilding the reports from the saved data works offline.
 
 ## Site selection
 
@@ -35,7 +35,12 @@ All distance columns ending in `_A` use ångströms. The script targets the depo
 
 ## Drug snapshots
 
-The [curated 3D library](../results/drug_structures/README.md) is included in the repository. For a rebuild, create the two local input folders below. Preserve the pilot ZIP under its original name.
+Both drug builders read snapshots from `data/raw/`. Their default output folders are
+
+- `data/processed/compounds/` for the local pilot inventory and two SDF subsets from [build_inventory.py](../scripts/build_inventory.py).
+- `data/processed/drug_structures/` for the [curated 3D library](processed/drug_structures/README.md) and its index from [build_drug_structures.py](../scripts/build_drug_structures.py).
+
+For a rebuild, create the two local input folders below. Preserve the pilot ZIP under its original name.
 
 | Source | Destination | Required files |
 | --- | --- | --- |
@@ -49,4 +54,4 @@ The FDA download changes over time. The current file may differ from the pilot. 
 
 The inventory joins application numbers to original submissions flagged AP. Rx and OTC status codes are 1 and 2. An ingredient match requires the e-Drug3D name to appear as a bounded phrase in the same product's active ingredient field. The example columns show one representative product. Use the e-Drug3D ID for joins because names and CAS identifiers can repeat. See the [five classification groups](../docs/study-guide.md#library-and-reproducibility).
 
-The SDF and registration table downloaded again on 2026-12-21 matched the pilot hashes. Raw downloads and the original `results/compounds/` exports stay local. The [library guide](../results/drug_structures/README.md) records attribution and reuse conditions for the curated files.
+The SDF and registration table downloaded again on 2026-12-21 matched the pilot hashes. Raw downloads and the pilot exports in `data/processed/compounds/` stay local. Git includes the curated library and the checksum manifests. The [library guide](processed/drug_structures/README.md) records attribution and reuse conditions for the curated files.

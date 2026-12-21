@@ -2,7 +2,7 @@
 /archive/
 /data/raw/edrug3d/
 /data/raw/fda/
-/results/compounds/
+/data/processed/compounds/
 # Scratch output and local tooling
 /scratch/
 # Pocket mapping tools, machine-specific P2Rank metadata and unreviewed downloads

@@ -13,7 +13,7 @@ from pathlib import Path
 from build_inventory import RAW, ROOT, registrations, table
 
 FDA = RAW / "fda" / "drugsatfda_2026-12-18.zip"
-OUTPUT = ROOT / "results" / "drug_structures"
+OUTPUT = ROOT / "data" / "processed" / "drug_structures"
 FILES = {"1": "fda_rx_otc.sdf", "2": "fda_rx_otc.sdf", "3": "fda_discontinued.sdf"}
 
 # Full ingredient components only. An arbitrary substring can pick up a

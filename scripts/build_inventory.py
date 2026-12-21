@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 RELEASE = RAW / "edrug3d"
-DEFAULT_OUT = ROOT / "results" / "compounds"
+DEFAULT_OUT = ROOT / "data" / "processed" / "compounds"
 
 
 def table(archive, name):
