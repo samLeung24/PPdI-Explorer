@@ -1,6 +1,6 @@
 # Data and methods
 
-Paths are relative to the repository root. [Input checksums](source_checksums.txt) cover 23 files, including two FDA snapshots, two optional drug tables and one additional PDB structure. The analyses read local data and do not contact external services.
+Paths are relative to the repository root. [Input checksums](source_checksums.txt) cover 23 files, including two FDA snapshots, two optional drug tables and one additional PDB structure. [Processed data checksums](processed/checksums.txt) cover the prepared dimers and dataset. [Results checksums](../results/checksums.txt) cover the drug data, two contact tables and 14 pocket tables. The mutable FTMap job status is excluded from the checksums. Rebuilding the reports from the saved data works offline.
 
 ## Site selection
 
@@ -8,7 +8,7 @@ Paths are relative to the repository root. [Input checksums](source_checksums.tx
 
 ## Structural sources
 
-- [RCSB Protein Data Bank](https://www.rcsb.org/) provided biological assembly 1, saved as `data/raw/pdb/<PDB>.pdb1.gz`. The download pattern is `https://files.rcsb.org/download/<PDB>.pdb1.gz`. The [study guide](../docs/study-guide.md) links the ten entries used. [1T4D](https://www.rcsb.org/structure/1T4D) is retained as an unused Asd reference.
+- [RCSB Protein Data Bank](https://www.rcsb.org/) provided biological assembly 1, saved as `data/raw/pdb/<PDB>.pdb1.gz`. The download pattern is `https://files.rcsb.org/download/<PDB>.pdb1.gz`. The [study guide](../docs/study-guide.md) links the ten contact-analysis entries. [1T4D](https://www.rcsb.org/structure/1T4D) provides an additional Asd structure for Step 1.
 - [UniProtKB](https://www.uniprot.org/) provided the five *E. coli* K-12 reference sequences in `data/raw/uniprot/` via `https://rest.uniprot.org/uniprotkb/<accession>.fasta`. Credit the UniProt Consortium and cite the relevant PDB depositors when reusing these data. See the [UniProt licensing information](https://www.uniprot.org/help/license) and [wwPDB usage policy](https://www.wwpdb.org/about/usage-policies).
 
 ### How a contact is counted
@@ -28,6 +28,10 @@ For each selected residue on each target chain, find the shortest Euclidean dist
 | [site_by_chain.csv](../results/contacts/site_by_chain.csv) | One position per structure and target chain | `homomer_A` is the closest intersubunit distance. `site_atom` and `partner_atom` identify the pair. `nearest_CA_CA_A` uses Cα only. `other_protein_A` measures proximity to ACP. `nonwater_hetero_A` can include ions or additives. |
 
 All distance columns ending in `_A` use ångströms. The script targets the deposited assemblies in this pilot. Check model, chain and numbering conventions before adding structures.
+
+## Step 1 pocket inputs
+
+[prepare_pockets.py](../scripts/prepare_pockets.py) turns the five assembly files for RibA and Asd into [protein-only dimers](processed/pockets/). The [manifest](processed/pockets/manifest.csv) records source and output hashes, residue counts and MSE conversions. The [dataset](processed/pockets/five.ds) resolves filenames relative to its own folder. See the [pocket analysis](../docs/step-1-pockets.md) for preparation details, P2Rank settings, solvent checks and the optional online FTMap retrieval step.
 
 ## Drug snapshots
 

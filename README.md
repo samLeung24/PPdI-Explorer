@@ -2,7 +2,7 @@
 
 Question: **Can existing FDA-approved small molecules perturb the oligomerization equilibrium of functional bacterial protein?**
 
-This exploratory study covers five *Escherichia coli* proteins. It links 63 candidate positions to ten experimental structures and builds an inventory of 2,197 molecular structures cross-referenced with Drugs@FDA. These are two independent analyses. No compounds have been docked or experimentally tested for disruption.
+This exploratory study covers five *Escherichia coli* proteins. It maps 63 candidate positions onto ten experimental structures, examines pockets in five RibA and Asd dimers and inventories 2,197 molecular structures cross-referenced with Drugs@FDA. No compounds have been docked or experimentally tested for disruption.
 
 [Study guide and references](docs/study-guide.md) · [Contact report](reports/oligomer-contacts.html) · [Input data](data/README.md) · [Contributing](CONTRIBUTING.md)
 
@@ -21,6 +21,12 @@ At 5 Å, **60 of 63 candidate sites** contact another copy of the same protein i
 The primary PDB entries came with the original site list. Comparison entries capture other experimental conditions. Seven AceE sites lack coordinates in 1L8A, and many MsbA side chains are incomplete in 5TV4. Contact counts alone cannot establish binding affinity or a drug effect.
 
 **Explore the results.** Open `reports/oligomer-contacts.html` in a local browser to switch between 4, 5 and 6 Å cutoffs and inspect each gene. The report works offline. The [site summary](results/contacts/site_contacts.csv) and [individual chain measurements](results/contacts/site_by_chain.csv) are available as CSV.
+
+## Step 1 · RibA and Asd pockets
+
+[Explore the 55 predictions](reports/interface-pockets.html) · [Findings and reproduction instructions](docs/step-1-pockets.md) · [Pocket table](results/pockets/pockets.csv)
+
+P2Rank identified an accessible RibA interface pocket in 2BZ1 and 2BZ0. The corresponding analysis of Asd identified a buried cavity in 1T4B and 1T4D. The saved [FTMap snapshot](results/pockets/ftmap-status.csv) shows five pending jobs. Open the HTML report locally to rotate the dimers and inspect each pocket.
 
 ## Analytical Pipeline
 
@@ -61,9 +67,10 @@ Counts refer to structure records. Stereoisomers, drug components and metabolite
 ## Working with the repository
 
 - `data/` contains the site selection, source snapshots, provenance and input hashes.
-- `scripts/` contains the analyses and HTML report generator.
-- `results/` holds reference outputs. Each analysis accepts `--output-dir` for exploratory runs.
-- `reports/` holds the standalone contact viewer.
+- `data/processed/pockets/` contains the prepared dimers and P2Rank dataset.
+- `scripts/` contains the analyses, report generators and HTML templates.
+- `results/` holds reference outputs, including the contact and pocket tables. Each analysis accepts `--output-dir` for exploratory runs.
+- `reports/` holds the standalone contact and pocket viewers.
 - `docs/` contains the scientific rationale, literature review and proposed experiments.
 - `tests/` checks site mapping, missing coordinates, contact counts and reproducibility.
 

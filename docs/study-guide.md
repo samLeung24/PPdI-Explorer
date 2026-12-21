@@ -1,6 +1,6 @@
 # Can approved drugs weaken E. coli protein assemblies?
 
-**Start with RibA and Asd.** RibA offers two structures with similar contacts across much of the supplied interface. Asd has two reproducible contacts well separated from the modeled ligands. Give Asd an early pocket check because two charged residues alone provide little evidence for a small-molecule binding site. If neither protein has a plausible pocket, a direct assembly assay is more informative than forcing a docking rank.
+**Start with RibA.** The [Step 1 pocket analysis](step-1-pockets.md) identifies an accessible interface pocket in both RibA structures. The main Asd interface cavity appears buried in the static dimers. The [interactive pocket report](../reports/interface-pockets.html) shows all five structures and the saved FTMap job status.
 
 This is a literature review, coordinate analysis and library inventory. No compound was docked, assayed or identified as a disruptor. The five [UniProt](https://www.uniprot.org/) accessions describe K-12 proteins. The experimental strain and the origin of the site list were not specified. The coordinates below use the supplied sites as hypotheses.
 

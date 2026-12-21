@@ -5,6 +5,19 @@
 /results/compounds/
 # Scratch output and local tooling
 /scratch/
+# Pocket mapping tools, machine-specific P2Rank metadata and unreviewed downloads
+/work/
+/results/pockets/work/
+/results/pockets/p2rank/run.log
+/results/pockets/p2rank/params.txt
+/data/raw/ftmap/
+p2rank_[0-9]*/
+p2rank_[0-9]*.tar.gz
+jdk-[0-9]*/
+jre-[0-9]*/
+OpenJDK*.zip
+*.whl
+node_modules/
 .venv/
 __pycache__/
 *.py[cod]

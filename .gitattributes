@@ -1,6 +1,7 @@
 * text=auto eol=lf
 # Preserve exact source and result bytes used by SHA-256 checks.
 /data/raw/** -text
+/data/processed/**/*.csv -text
 /data/targets.csv -text
 /results/**/*.csv -text
 *.gz binary

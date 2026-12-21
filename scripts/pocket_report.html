@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RibA and Asd · Dimer pockets</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f4;color:#162f3b;font:15px/1.5 "Segoe UI",sans-serif}main{max-width:1260px;margin:0 auto;padding:25px 4vw 40px}header,nav,.row,.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}h1,h2,p{margin:0}h1{font:600 clamp(28px,3.2vw,42px)/1.24 Georgia,serif;letter-spacing:-1px}h2{font-size:21px}small,.muted{color:#506771;font-size:13px}.kicker{text-transform:uppercase;letter-spacing:2px;font-weight:bold;font-size:11px;color:#116959}nav{gap:5px;margin:18px 0}button,select{background:white;color:inherit;border:1px solid #c7d7d8;padding:8px 13px;font:600 14px inherit;font-family:inherit;cursor:pointer;border-radius:6px}button.active{color:white;background:#174757;border-color:#174757}button:hover,select:hover{border-color:#117d77}.view{display:grid;grid-template-columns:1.4fr 1fr;border:1px solid #dce4e3;background:white;border-radius:12px;overflow:hidden}.scene{position:relative;min-width:0;background:#102631;color:#f3fbff;padding:18px;display:flex;flex-direction:column}.legend{gap:14px;font-size:12px}.legend span:before{content:'';display:inline-block;background:var(--col);width:9px;height:9px;border-radius:50%;margin-right:6px}.scene small{color:#c6d6de}canvas{width:100%;height:clamp(345px,44vh,530px);cursor:grab;touch-action:none;flex:1;min-height:320px}.scene .row{justify-content:space-between}.scene button{color:#fff;background:transparent;border-color:#74919e;font-size:12px}.inspect{padding:22px;min-width:0}.inspect .row{justify-content:space-between}.metric{font-size:16px;font-variant-numeric:tabular-nums}dl{display:grid;grid-template-columns:auto 1fr;margin:14px 0;gap:4px 10px}dt{color:#526670}dd{margin:0;text-align:right;font-weight:600}.hint{padding:12px 14px;background:#eff5ef;border-left:3px solid #277463;margin:12px 0;font-size:14px}.res{font-size:13px;line-height:1.65;overflow-wrap:anywhere}.res b{display:inline-block;min-width:22px}.res p{padding-top:5px}.a{color:#08736b}.b{color:#355da7}a{color:#155e70}input{vertical-align:middle;accent-color:#2e7972}section{margin-top:22px}.tablewrap{overflow:auto}table{font-size:14px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:9px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid #dae3e0}th{font-weight:600;color:#526670}th:first-child,td:first-child{text-align:left}tbody tr{cursor:pointer}tr.sel,tbody tr:hover{background:#e1eeea}td button{padding:3px 9px}footer{padding-top:20px;color:#536872;font-size:13px}footer p{margin:8px 0}
+@media(max-width:850px){.view{grid-template-columns:1fr}canvas{height:360px}.inspect{padding:16px}main{padding:20px 3vw}nav button{padding:7px 9px}}
+</style>
+<main><header><div><div class=kicker>PPdI &nbsp; / &nbsp; Step 1 &nbsp; / &nbsp; E. coli</div><h1>Homodimer interface pockets</h1></div><a href="../results/pockets/pockets.csv">All 55 predictions ↗</a></header>
+<nav id=nav aria-label="Change structure"></nav>
+<div class=view><div class=scene><div class=legend><span style="--col:#4cdbbf">Chain A</span><span style="--col:#8cb8ff">Chain B</span><span style="--col:#ffc853">Pocket center</span><span style="--col:#f19ace" id=ligtitle></span></div>
+<canvas id=plot aria-label="Rotatable alpha carbon traces with pocket lining atoms"></canvas>
+<div class=row><small>Drag to rotate · Scroll to zoom</small><label><input type=checkbox id=lig checked> Reference ligand</label><button id=reset>Reset view</button></div></div>
+<div class=inspect><div class=row><h2 id=target></h2><select id=pick aria-label="Pocket"></select></div><div id=metrics></div></div></div>
+<section><div class=row><h2>All pockets in this structure</h2><label><input type=checkbox id=both> Only pockets lined by both chains</label></div>
+<div class=tablewrap><table><thead><tr><th>P2Rank</th><th>Score</th><th>Probability</th><th>A / B residues</th><th>Interface residues</th><th>Exterior gap (Å)</th><th>Ligand (Å)</th></tr></thead><tbody id=grid></tbody></table></div></section>
+<footer><p id=ft></p>
+<p>Traces connect modeled Cα atoms. Bright dots show the selected pocket’s lining atoms. Pink dots show the deposited nucleotide or cofactor, aligned by both chains when transferred from another structure. Rotate to judge depth. The display omits waters, metals and side chains outside the selected site.</p>
+<p>Probability is P2Rank’s estimate that a site binds a ligand. The interface count uses a 5 Å interchain heavy-atom cutoff. The exterior gap measures how far the predicted center lies from a solvent-connected position for a 1.4 Å spherical probe at 0.35 Å grid spacing. Ligand distance is measured from the pocket center to the nearest analogue or cofactor heavy atom. See the <a href="../docs/step-1-pockets.md">study notes</a> for limitations.</p></footer></main>
+<script>
+const db=/*DATA*/;
+const el=id=>document.getElementById(id),cv=el('plot'),ctx=cv.getContext('2d');
+let pid='2BZ1',rank=1,ang=.3,tilt=-.32,zoom=1,last=null;
+const first={'2BZ1':1,'2BZ0':3,'1T4B':3,'1T4D':3,'1GL3':11};
+const notes={
+'2BZ1.1':'Lead interface candidate. Pocket 3 in 2BZ0 shares 22 lining residues. Check E53 and the active-site edge when interpreting any future pose.',
+'2BZ0.3':'Same region as 2BZ1 pocket 1. The center remains accessible when the crystallographic metals and nucleotide are restored.',
+'1T4B.3':'A cavity inside the interface. Its center is isolated from bulk solvent in this static dimer. Pocket 3 in 1T4D shows the same pattern.',
+'1T4D.3':'The center sits 0.28 Å from aligned 1T4B pocket 3. Both are buried in the static models.',
+'1GL3.11':'A weak, exposed surface site around W155, K281 and F341. It recurs in 1T4B and 1T4D, with low scores in all three.'};
+const gap=p=>+p['ext_1.4_grid_0.35'],ligdist=p=>+(p.d_GMPcPP||p.d_NDP);
+function draw(){
+ const d=db[pid],p=d.pockets[rank-1],w=cv.clientWidth,h=cv.clientHeight,dr=Math.min(2,window.devicePixelRatio||1);
+ cv.width=w*dr;cv.height=h*dr;ctx.scale(dr,dr);
+ const center=[+p.center_x,+p.center_y,+p.center_z], extent=Math.max(...d.ca.map(t=>Math.hypot(...t.pos.map((v,i)=>v-center[i]))));
+ const scale=zoom*Math.min(w,h)*.47/extent;
+ function project(q){let [x,y,z]=q.map((v,i)=>v-center[i]),u=x*Math.cos(ang)-z*Math.sin(ang),v=x*Math.sin(ang)+z*Math.cos(ang);return [w/2+scale*u,h/2-scale*(y*Math.cos(tilt)-v*Math.sin(tilt)),y*Math.sin(tilt)+v*Math.cos(tilt)]}
+ function dot(pt,r,c,alpha){ctx.globalAlpha=alpha;ctx.beginPath();ctx.arc(pt[0],pt[1],r,0,2*Math.PI);ctx.fillStyle=c;ctx.fill()}
+ const color=c=>c==='A'?'#4cdbbf':'#8cb8ff';let prev=null;
+ for(const a of d.ca){const pt=project(a.pos);if(prev&&a.chain===prev.chain&&a.n===prev.n+1){ctx.beginPath();ctx.moveTo(...prev.pt.slice(0,2));ctx.lineTo(...pt.slice(0,2));ctx.strokeStyle=color(a.chain);ctx.lineCap='round';ctx.globalAlpha=.38+.23*pt[2]/extent;ctx.lineWidth=Math.max(1.6,scale*.56);ctx.stroke()}prev={...a,pt}}
+ if(el('lig').checked)for(const x of d.lig)dot(project(x),Math.max(1.8,.52*scale),'#f19ace',.8);
+ for(const a of p.wall.map(r=>[r[0],project(r.slice(1))]).sort((a,b)=>a[1][2]-b[1][2]))dot(a[1],Math.min(9,Math.max(2.2,.47*scale)),color(a[0]),.93);
+ for(const s of d.hot)dot(project([s.x,s.y,s.z]),4,'#ffffff',.95);
+ dot([w/2,h/2],11,'#ffc853',.28);dot([w/2,h/2],5,'#ffc853',1);
+}
+function reset(){ang=.3;tilt=-.32;zoom=1;draw()}
+function show(){
+ const d=db[pid],p=d.pockets[rank-1],g=gap(p),ft=d.ft;
+ el('nav').innerHTML=Object.entries(db).map(([i,v])=>'<button data-p="'+i+'" class="'+(pid===i?'active':'')+'">'+v.protein+' · '+i+'</button>').join('');
+ el('target').textContent=d.protein+' · '+pid;el('pick').innerHTML=d.pockets.map(r=>'<option '+(+r.rank===rank?'selected':'')+' value="'+r.rank+'">Pocket '+r.rank+'</option>').join('');
+ el('ligtitle').textContent=(pid.startsWith('2')?'GMPcPP':'NDP')+' · '+d.ref+(pid===d.ref?'':' aligned');
+ let note=notes[pid+'.'+rank]||(ligdist(p)<4?'This prediction overlaps the reference nucleotide or cofactor site.':g>5?'This center appears buried in the static structure.':p.two_chains==='yes'?'Both chains contribute to the pocket. Check the score and the extent of interchain contacts.':'Only one chain contributes to the predicted pocket lining.');
+ const coord=['x','y','z'].map(k=>(+p['center_'+k]).toFixed(2)).join(', ');
+ el('metrics').innerHTML='<div class=hint>'+note+'</div><dl><dt>P2Rank probability</dt><dd>'+p.probability+'</dd><dt>Exterior gap</dt><dd>'+g.toFixed(2)+' Å</dd><dt>Nearest ligand atom</dt><dd>'+ligdist(p).toFixed(2)+' Å</dd><dt>Center (Å)</dt><dd>'+coord+'</dd></dl><b>Lining residues</b><div class=res>'+['A','B'].map(ch=>'<p class="'+ch.toLowerCase()+'"><b>'+ch+'</b>'+(p['lining_'+ch].replace(/[AB]\./g,'')||'—')+'</p>').join('')+'</div>';
+ el('grid').innerHTML=d.pockets.filter(r=>!el('both').checked||r.two_chains==='yes').map(r=>'<tr class="'+(+r.rank===rank?'sel':'')+'" data-r="'+r.rank+'"><td><button>Pocket '+r.rank+'</button></td>'+[r.score,r.probability,r.A_res+' / '+r.B_res,r.direct_interface_res,gap(r).toFixed(2),ligdist(r).toFixed(2)].map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('');
+ el('ft').innerHTML='<b>FTMap</b> · <a href="https://ftmap.bu.edu/jobdetail.php?job='+Number(ft.Job)+'">Guest job '+Number(ft.Job)+'</a> · ';
+ el('ft').append(document.createTextNode((d.hot.length?d.hot.length+' consensus sites in white':((ft.Status==='l.m'?'Pre-docking minimization':ft.Status)+' · No probe results loaded'))+' · Checked '+ft.Checked));
+ draw()
+}
+el('nav').onclick=e=>{if(!e.target.dataset.p)return;pid=e.target.dataset.p;rank=first[pid];el('both').checked=false;show();reset()};
+el('pick').onchange=e=>{rank=+e.target.value;el('both').checked=false;show()};
+el('grid').onclick=e=>{let r=e.target.closest('tr');if(r){rank=+r.dataset.r;show()}};
+el('both').onchange=show;el('reset').onclick=reset;el('lig').onchange=draw;
+cv.onpointerdown=e=>{last=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!last)return;ang+=(e.clientX-last[0])*.012;tilt+=(e.clientY-last[1])*.012;last=[e.clientX,e.clientY];draw()};
+cv.onlostpointercapture=()=>last=null;cv.onwheel=e=>{e.preventDefault();zoom=Math.max(.7,Math.min(6,zoom*Math.exp(-e.deltaY*.001)));draw()};
+window.onresize=draw;show();
+</script></html>
