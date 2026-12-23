@@ -1,6 +1,6 @@
 # PPdI-Explorer
 
-This exploratory study covers five *Escherichia coli* proteins. It maps 63 candidate positions onto ten experimental structures, examines pockets in five RibA and Asd dimers and inventories 2,197 molecular structures cross-referenced with Drugs@FDA. No compounds have been docked or experimentally tested for disruption.
+This exploratory study covers five *Escherichia coli* proteins. It maps 63 candidate positions onto ten experimental structures, examines pockets in five RibA and Asd dimers and selects 1,614 screening candidates from 2,197 e-Drug3D structures. No compounds have been docked or experimentally tested for disruption.
 
 [Study guide and references](docs/study-guide.md) · [Contact report](reports/oligomer-contacts.html) · [Input data](data/README.md) · [Contributing](CONTRIBUTING.md)
 
@@ -28,22 +28,30 @@ P2Rank identified an accessible RibA interface pocket in 2BZ1 and 2BZ0. The corr
 
 ## Analytical Pipeline
 
-The pilot was verified with Python 3.12 and NumPy 2.3.5. From the repository root, create a virtual environment with `python -m venv .venv`. Activate it with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS or Linux.
+From the repository root, create a Conda environment for the structural analyses and regression tests.
 
 ```sh
-python -m pip install -r requirements.txt
+conda create -n ppdi python=3.12 numpy=2.3.5 scipy=1.16.3
+conda activate ppdi
 python scripts/check_sites.py
 python scripts/render_report.py
 python -m unittest discover -s tests -v
 ```
 
-The structural inputs are included in the project. The tests compare SHA-256 digests against separate manifests for [processed drug data](data/processed/checksums.txt) and [contact results](results/checksums.txt). They check the included 3D files in every checkout and rebuild files in a temporary directory. The two compound rebuilds skip when their local inputs or dependencies are missing.
+The tests verify SHA-256 digests for [processed data](data/processed/checksums.txt) and [analysis results](results/checksums.txt). They check the included structures in every checkout. Rebuild tests use temporary directories and skip when local drug inputs or dependencies are missing.
 
 ## 3D drug structures
 
-Start with [fda_rx_otc.sdf](data/processed/drug_structures/fda_rx_otc.sdf). It contains **1,411 conformers for 1,252 drug names** matched to prescription or over-the-counter products in Drugs@FDA. [Discontinued products](data/processed/drug_structures/fda_discontinued.sdf) account for another 419 structures. Both files open directly in an SDF reader.
+Start with the [expanded screening library](data/processed/screening_library/screening_library.sdf) and its [structure index](data/processed/screening_library/screening_library.csv). Each row records the source of the candidate and any metabolite parent IDs. The library contains **1,614 structures, 1,413 distinct source names and 1,443 distinct CAS numbers**.
 
-Search the [index](data/processed/drug_structures/index.csv) by name, CAS, e-Drug3D ID or InChIKey. The [library guide](data/processed/drug_structures/README.md) documents the 900 Da cutoff, peptide exclusions, charge corrections and how to rebuild the files. The July 2026 e-Drug3D release limits coverage. FDA approval applies to products, and one name can have multiple stereoisomers. [Upstream terms](https://chemoinfo.ipmc.cnrs.fr/Terms_of_Use.html) require attribution and a license for commercial use.
+| Group | Names | CAS numbers | Structures |
+| --- | ---: | ---: | ---: |
+| [FDA-matched prescription or OTC ingredients](data/processed/drug_structures/fda_rx_otc.sdf) | 1,252 | 1,258 | 1,411 |
+| [Additional active metabolites without an application link](data/processed/screening_library/active_metabolites.sdf) | 161 | 185 | 203 |
+
+The combined SDF already includes both groups. The 203 additions have no independent FDA application link in this dataset. The [screening guide](data/processed/screening_library/README.md) covers selection and rebuilding. The [comparison table](results/screening/library_counts.csv) gives counts for each region in the weekly report. The [419 discontinued-only matches](data/processed/drug_structures/fda_discontinued.sdf) remain separate.
+
+Search the [full source index](data/processed/drug_structures/index.csv) by name, CAS, e-Drug3D ID or InChIKey. The [FDA matching guide](data/processed/drug_structures/README.md) documents the 900 Da cutoff, peptide exclusions, charge corrections and how to rebuild the files. The July 2026 e-Drug3D release limits coverage. FDA approval applies to products, and one name can have multiple stereoisomers. [Upstream terms](https://chemoinfo.ipmc.cnrs.fr/Terms_of_Use.html) require attribution and a license for commercial use.
 
 ## Pilot compound inventory
 
@@ -65,11 +73,11 @@ Counts refer to structure records. Stereoisomers, drug components and metabolite
 ## Working with the repository
 
 - `data/` contains the site selection, provenance and input hashes. Source snapshots live in `data/raw/`.
-- `data/processed/` contains the local pilot inventory in `compounds/`, the curated 3D library in `drug_structures/` and the prepared dimers in `pockets/`.
+- `data/processed/` contains the local pilot inventory in `compounds/`, the FDA-matched files in `drug_structures/`, the expanded library in `screening_library/` and the prepared dimers in `pockets/`.
 - `scripts/` contains the analyses, report generators and HTML templates.
-- `results/` holds contact and pocket results and their checksums. Each analysis accepts `--output-dir` for exploratory runs.
+- `results/` holds contact and pocket results, screening counts and their checksums. Each analysis accepts `--output-dir` for exploratory runs.
 - `reports/` holds the standalone contact and pocket viewers.
 - `docs/` contains the scientific rationale, literature review and proposed experiments.
 - `tests/` checks site mapping, missing coordinates, contact counts and reproducibility.
 
-Git includes the curated 3D library and excludes the raw drug snapshots, pilot compound exports and historical pilot copies. See the [data guide](data/README.md) for attribution and reproducibility limits. No project license has been selected.
+Git includes both 3D libraries and excludes the raw drug snapshots, pilot compound exports and historical pilot copies. See the [data guide](data/README.md) for attribution and reproducibility limits. No project license has been selected.

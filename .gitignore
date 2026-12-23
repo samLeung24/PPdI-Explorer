@@ -5,6 +5,7 @@
 /data/processed/compounds/
 # Scratch output and local tooling
 /scratch/
+/reports/ibuprofen-cox2/
 # Pocket mapping tools, machine-specific P2Rank metadata and unreviewed downloads
 /work/
 /results/pockets/work/

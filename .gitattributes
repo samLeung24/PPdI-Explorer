@@ -9,3 +9,4 @@
 *.sdf -text
 # Treat whole-library replacements as binary diffs.
 /data/processed/drug_structures/*.sdf -diff
+/data/processed/screening_library/*.sdf -diff
