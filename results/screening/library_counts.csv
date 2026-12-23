@@ -1,0 +1,11 @@
+group,unique_names,unique_CAS,structures
+Initial FDA-matched library,1314,1320,1473
+Filtered small-molecule library,1413,1443,1614
+Initial only,68,68,68
+Both libraries,1246,1252,1405
+Filtered only,167,191,209
+Filtered FDA-matched products,1252,1258,1411
+Unlinked active metabolites before filters,163,187,205
+Active metabolites added,161,185,203
+Metabolites already in filtered FDA matches,69,69,74
+Source,1903,1942,2197

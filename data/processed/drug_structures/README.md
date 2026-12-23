@@ -1,5 +1,7 @@
 # FDA product-linked 3D structures
 
+For the weekly report, use the [expanded screening library](../screening_library/README.md). It combines the 1,411 Rx/OTC structures below with 203 additional active metabolites. The FDA-only index preserves the original selection reasons, including `no application` for those metabolites.
+
 | File | Structures | Distinct source names | Coverage |
 | --- | ---: | ---: | --- |
 | [fda_rx_otc.sdf](fda_rx_otc.sdf) | 1,411 | 1,252 | At least one matching prescription or over-the-counter product |

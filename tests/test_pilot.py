@@ -14,6 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 COMPOUNDS = "data/processed/compounds"
 DRUG_STRUCTURES = "data/processed/drug_structures"
+SCREENING = "data/processed/screening_library"
+SCREENING_RESULTS = "results/screening"
 DRUG_INPUTS = (
     "data/raw/edrug3d/e-Drug3D_2197.sdf",
     "data/raw/edrug3d/e-Drug3D_2197_RD.txt",
@@ -55,10 +57,14 @@ class PilotTests(unittest.TestCase):
                         continue  # The pilot exports are local to each checkout.
                     self.assertEqual(digest(path), expected)
 
-    def rebuild(self, script, directory):
-        checks = manifest(Path(directory).parent / "checksums.txt")
-        expected = {Path(p).name: sha for p, sha in checks.items() if p.startswith(f"{directory}/")}
-        self.assertTrue(expected)
+    def rebuild(self, script, *directories):
+        expected = {}
+        for directory in directories:
+            checks = manifest(Path(directory).parent / "checksums.txt")
+            files = {Path(p).name: sha for p, sha in checks.items() if p.startswith(f"{directory}/")}
+            self.assertTrue(files)
+            self.assertTrue(expected.keys().isdisjoint(files))
+            expected.update(files)
         with tempfile.TemporaryDirectory() as tmp:
             subprocess.run(
                 [sys.executable, "-B", str(ROOT / "scripts" / script), "--output-dir", tmp],
@@ -73,6 +79,45 @@ class PilotTests(unittest.TestCase):
                          "Install the local drug inputs listed in data/README.md")
     def test_inventory_rebuild(self):
         self.rebuild("build_inventory.py", COMPOUNDS)
+
+    def test_screening_library(self):
+        """Verify the distributed screen and its metabolite subset without local snapshots."""
+        folder = ROOT / SCREENING
+        rows = read_csv(folder / "screening_library.csv")
+        self.assertEqual(len(rows), 1614)
+        self.assertEqual(len({r["name"] for r in rows}), 1413)
+        self.assertEqual(len({r["CAS"] for r in rows}), 1443)
+        self.assertEqual(len({r["inchikey"] for r in rows}), len(rows))
+        self.assertEqual(len({r["eDrug3D_ID"] for r in rows}), len(rows))
+        matched = {r["eDrug3D_ID"] for r in read_csv(ROOT / DRUG_STRUCTURES / "index.csv")
+                   if r["selection"] == "fda_rx_otc.sdf"}
+        audit = read_csv(folder / "unlinked_metabolites.csv")
+        self.assertEqual(len(audit), 205)
+        added = {r["eDrug3D_ID"] for r in audit if r["reason"] == "Included"}
+        self.assertEqual(len(added), 203)
+        self.assertTrue(matched.isdisjoint(added))
+        self.assertEqual({r["eDrug3D_ID"] for r in rows}, matched | added)
+
+        blocks = (folder / "screening_library.sdf").read_bytes().split(b"$$$$\n")
+        self.assertEqual(blocks.pop(), b"")
+        subset = []
+        for row, block in zip(rows, blocks, strict=True):
+            self.assertEqual(block.split(maxsplit=1)[0].decode("ascii"), row["eDrug3D_ID"])
+            self.assertIn(f'> <screening_group>\n{row["group"]}\n'.encode(), block)
+            if row["eDrug3D_ID"] in added:
+                self.assertFalse(row["application"])
+                self.assertTrue(row["parent_IDs"])
+                self.assertLess(float(row["mw_Da"]), 900)
+                subset.append(block + b"$$$$\n")
+        self.assertEqual(b"".join(subset), (folder / "active_metabolites.sdf").read_bytes())
+
+    def test_screening_library_rebuild(self):
+        inputs = manifest(f"{SCREENING}/input_hashes.txt")
+        if not all((ROOT / name).is_file() for name in inputs):
+            self.skipTest("Install the local e-Drug3D inputs and build the initial inventory")
+        for name, sha in inputs.items():
+            self.assertEqual(digest(ROOT / name), sha, name)
+        self.rebuild("build_screening_library.py", SCREENING, SCREENING_RESULTS)
 
     def test_drug_structure_files(self):
         """Check the distributed bundles even in a checkout without the raw snapshots."""

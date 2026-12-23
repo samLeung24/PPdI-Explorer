@@ -1,0 +1,206 @@
+eDrug3D_ID,name,CAS,inchikey,mw_Da,group,in_initial,in_filtered,source_metabolite,parent_IDs,parent_names,source_status,application,ingredient,marketing_status,ingredient_match,source_selection,reason
+D0176,M MIDODRINE,3600-87-1,VFRCNXKYZVQYLX-VIFPVBQESA-N,197.234,Active metabolite without application link,False,True,True,D0636 D1187,MIDODRINE | MIDODRINE,,,,,,no application,Included
+D0262,NANDROLONE,434-22-0,NPAGDVCDWIYMMC-IZPLOLCNSA-N,274.404,Active metabolite without application link,False,True,True,D1345 D1346,NANDROLONE PHENPROPIONATE | NANDROLONE DECANOATE,,,,,,no application,Included
+D0360,M MIDODRINE,3600-87-1,VFRCNXKYZVQYLX-SECBINFHSA-N,197.234,Active metabolite without application link,False,True,True,D0636 D1187,MIDODRINE | MIDODRINE,,,,,,no application,Included
+D0596,M MISOPROSTOL,259218-80-9,CNWGPXZGIIOYDL-KUBTZSAISA-M,367.506,Active metabolite without application link,False,True,True,D0577 D0580,MISOPROSTOL | MISOPROSTOL,,,,,,no application,Included
+D0605,MOMETASONE,105102-22-5,QLIIKPVHVRXHRI-CXSFZGCWSA-N,427.368,Active metabolite without application link,False,True,True,D0044,MOMETASONE FUROATE,,,,,,no application,Included
+D0863,M TICAGRELOR,220347-05-7,XYLIQTKEYHWYGG-XUNGLMTJSA-N,478.525,Active metabolite without application link,False,True,True,D1524,TICAGRELOR,,,,,,no application,Included
+D1092,DIHYDROARTEMISININ,71939-50-9,BJDCWCLMFKKGEE-ISOSDAIHSA-N,284.352,Active metabolite without application link,False,True,True,D1087 D1978,ARTEMETHER | ARTESUNATE,,,,,,no application,Included
+D1489,ABIRATERONE,154229-19-3,GZOSMCIZMLWJML-VJLLXTKPSA-N,349.518,Active metabolite without application link,False,True,True,D1519,ABIRATERONE ACETATE,,,,,,no application,Included
+D1491,TENOFOVIR,147127-20-6,SGOIRFVFHAKUTI-ZCFIWIBFSA-L,285.200,Active metabolite without application link,False,True,True,D1428 D1805,TENOFOVIR DISOPROXIL | TENOFOVIR ALAFENAMIDE,,,,,,no application,Included
+D1534,M TAFLUPROST,209860-88-8,KIQXRQVVYTYYAZ-VKVYFNERSA-M,409.449,Active metabolite without application link,False,True,True,D1529,TAFLUPROST,,,,,,no application,Included
+D1535,M FIDAXOMICIN,1030825-28-5,MWZWKUKATWMWGS-KJJILEKPSA-N,987.961,Excluded,False,False,True,D1514,FIDAXOMICIN,,,,,,no application,Mass >= 900 Da
+D1536,M AZILSARTAN KAMEDOXOMIL,147403-03-0,KGSXMPPBFPAXLY-UHFFFAOYSA-M,455.450,Active metabolite without application link,False,True,True,D1512,AZILSARTAN KAMEDOXOMIL,,,,,,no application,Included
+D1537,M ROFLUMILAST,1026258-58-1,KHXXMSARUQULRI-UHFFFAOYSA-N,419.211,Active metabolite without application link,False,True,True,D1510,ROFLUMILAST,,,,,,no application,Included
+D1538,M FINGOLIMOD,402616-26-6,LRFKWQGGENFBFO-IBGZPJMESA-L,385.441,Active metabolite without application link,False,True,True,D1500,FINGOLIMOD,,,,,,no application,Included
+D1539,DABIGATRAN,211914-51-1,YBSJFWOBGCMAKL-UHFFFAOYSA-N,471.521,Active metabolite without application link,False,True,True,D1499,DABIGATRAN ETEXILATE,,,,,,no application,Included
+D1540,M ULIPRISTAL ACETATE,159681-66-0,AQCANMLYXHZIRW-GCNJZUOMSA-N,461.602,Active metabolite without application link,False,True,True,D1498,ULIPRISTAL ACETATE,,,,,,no application,Included
+D1541,M ALCAFTADINE,147083-93-0,HGWYFQCFNPVJKM-UHFFFAOYSA-M,322.388,Active metabolite without application link,False,True,True,D1496,ALCAFTADINE,,,,,,no application,Included
+D1542,M PRASUGREL,204204-73-9,ZWUQVNSJSJHFPS-IKTMDDPPSA-M,348.419,Active metabolite without application link,False,True,True,D1474 D1493,PRASUGREL | PRASUGREL,,,,,,no application,Included
+D1543,M PRASUGREL,204204-73-9,ZWUQVNSJSJHFPS-GBDOQOGUSA-M,348.419,Active metabolite without application link,False,True,True,D1474 D1493,PRASUGREL | PRASUGREL,,,,,,no application,Included
+D1544,M PRASUGREL,204204-73-9,ZWUQVNSJSJHFPS-UKGUVBINSA-M,348.419,Active metabolite without application link,False,True,True,D1474 D1493,PRASUGREL | PRASUGREL,,,,,,no application,Included
+D1545,M PRASUGREL,204204-73-9,ZWUQVNSJSJHFPS-QHXWSXNTSA-M,348.419,Active metabolite without application link,False,True,True,D1474 D1493,PRASUGREL | PRASUGREL,,,,,,no application,Included
+D1546,M SAXAGLIPTIN,841302-24-7,GAWUJFVQGSLSSZ-KAARGAEXSA-N,331.416,Active metabolite without application link,False,True,True,D1476,SAXAGLIPTIN,,,,,,no application,Included
+D1549,M FESOTERODINE,207679-81-0,DUXZAXCGJSBGDW-HXUWFJFHSA-N,341.495,Active metabolite without application link,False,True,True,D0800 D1452,TOLTERODINE | FESOTERODINE,,,,,,no application,Included
+D1550,M DIFLUPREDNATE,23640-96-2,BQEJAAIPKDQEPV-MXHGPKCJSA-N,466.521,Active metabolite without application link,False,True,True,D1442,DIFLUPREDNATE,,,,,,no application,Included
+D1552,AMFENAC,51579-82-9,SOYCMDCMZDHQFP-UHFFFAOYSA-M,254.265,Active metabolite without application link,False,True,True,D1430,NEPAFENAC,,,,,,no application,Included
+D1553,CEFDITOREN,104145-95-1,KMIPKYQIOVAHOP-YLGJWRNMSA-M,505.583,Active metabolite without application link,False,True,True,D1425,CEFDITOREN PIVOXIL,,,,,,no application,Included
+D1554,UNOPROSTONE,120373-36-6,TVHAZVBUYQMHBC-SNHXEXRGSA-M,381.533,Active metabolite without application link,False,True,True,D1424,UNOPROSTONE ISOPROPYL,,,,,,no application,Included
+D1556,M DOXERCALCIFEROL,100496-04-6,KRGCLKZOZQUAFK-ABEKVIRTSA-N,444.656,Active metabolite without application link,False,True,True,D1417,DOXERCALCIFEROL,,,,,,no application,Included
+D1557,CANDESARTAN,139481-59-7,HTQMVQVXFRQIKW-UHFFFAOYSA-M,439.455,Active metabolite without application link,False,True,True,D0700 D1414,CANDESARTAN CILEXETIL | CANDESARTAN CILEXETIL,,,,,,no application,Included
+D1559,ESTRAMUSTINE,4891-15-0,FRPJXPJMRWBBIH-RBRWEJTLSA-N,440.411,Active metabolite without application link,False,True,True,D1389,ESTRAMUSTINE PHOSPHATE,,,,,,no application,Included
+D1560,NORPROPOXYPHENE,66796-40-5,IKACRWYHQXOSGM-UTKZUKDTSA-N,325.452,Active metabolite without application link,False,True,True,D0215,PROPOXYPHENE,,,,,,no application,Included
+D1561,M OSELTAMIVIR,187227-45-8,NENPYTRHICXVCS-YNEHKIRRSA-M,283.348,Active metabolite without application link,False,True,True,D1289,OSELTAMIVIR,,,,,,no application,Included
+D1562,M RAPACURONIUM,736123-17-4,BCCKQXQHOBJEJW-GCYZRABOSA-N,555.868,Active metabolite without application link,False,True,True,D1284,RAPACURONIUM,,,,,,no application,Included
+D1563,M SILDENAFIL,139755-82-1,UZTKBZXHEOVDRL-UHFFFAOYSA-N,460.560,Active metabolite without application link,False,True,True,D1282,SILDENAFIL,,,,,,no application,Included
+D1564,M CLOPIDOGREL,767612-34-0,CWUDNVCEAAXNQA-AWGPODSSSA-M,354.835,Active metabolite without application link,False,True,True,D1280,CLOPIDOGREL,,,,,,no application,Included
+D1565,M CLOPIDOGREL,767612-34-0,CWUDNVCEAAXNQA-PNTFSDHLSA-M,354.835,Active metabolite without application link,False,True,True,D1280,CLOPIDOGREL,,,,,,no application,Included
+D1566,M CEFTAROLINE,700803-62-9,RGFBRLNVZCCMSV-BIRGHMBHSA-N,604.721,Active metabolite without application link,False,True,True,D1502,CEFTAROLINE,,,,,,no application,Included
+D1567,M QUETIAPINE,5747-48-8,JLOAJISUHPIQOX-UHFFFAOYSA-N,295.411,Active metabolite without application link,False,True,True,D1269,QUETIAPINE,,,,,,no application,Included
+D1568,M DOLASETRON,127951-99-9,MLWGAEVSWJXOQJ-WIGWEZOPSA-N,326.396,Active metabolite without application link,False,True,True,D1267,DOLASETRON,,,,,,no application,Included
+D1569,M DOLASETRON,127951-99-9,MLWGAEVSWJXOQJ-XYLOAFBBSA-N,326.396,Active metabolite without application link,False,True,True,D1267,DOLASETRON,,,,,,no application,Included
+D1570,M BECLOMETHASONE DIPROPIONATE,5534-18-9,OHYGPBKGZGRQKT-XGQKBEPLSA-N,464.986,Active metabolite without application link,False,True,True,D0438,BECLOMETHASONE DIPROPIONATE,,,,,,no application,Included
+D1574,ICOSAPENT,10417-94-4,JAZBEHYOTPTENJ-JLNKQSITSA-M,301.450,Active metabolite without application link,False,True,True,D1573,ICOSAPENT ETHYL,,,,,,no application,Included
+D1582,M LINACLOTIDE,851199-59-2,PEHXAHVIVOAJQN-UNNOFLRASA-L,1361.575,Excluded,False,False,True,D1581,LINACLOTIDE,,,,,,no application,Mass >= 900 Da
+D1591,M ENZALUTAMIDE,1242137-16-1,JSFOGZGIBIQRPU-UHFFFAOYSA-N,450.417,Active metabolite without application link,False,True,True,D1590,ENZALUTAMIDE,,,,,,no application,Included
+D1607,PHENYLACETATE,7631-42-7,WLJVXDMOQOGPHL-UHFFFAOYSA-M,135.142,Active metabolite without application link,False,True,True,D1416,PHENYLBUTYRATE,,,,,,no application,Included
+D1608,M PICOSULFATE,603-41-8,LJROKJGQSPMTKB-UHFFFAOYSA-N,277.323,Active metabolite without application link,False,True,True,D1601,PICOSULFATE,,,,,,no application,Included
+D1609,NORFLUOXETINE,83891-03-6,WIQRCHMSJFFONW-HNNXBMFYSA-N,295.304,Active metabolite without application link,False,True,True,D0561 D1174,FLUOXETINE | FLUOXETINE,,,,,,no application,Included
+D1610,NORFLUOXETINE,83891-03-6,WIQRCHMSJFFONW-OAHLLOKOSA-N,295.304,Active metabolite without application link,False,True,True,D0561 D1174,FLUOXETINE | FLUOXETINE,,,,,,no application,Included
+D1611,DIACETOLOL,22568-64-5,AWOGXJOBNAWQSF-AWEZNQCLSA-N,308.378,Active metabolite without application link,False,True,True,D0558 D1172,ACEBUTOLOL | ACEBUTOLOL,,,,,,no application,Included
+D1612,DIACETOLOL,22568-64-5,AWOGXJOBNAWQSF-CQSZACIVSA-N,308.378,Active metabolite without application link,False,True,True,D0558 D1172,ACEBUTOLOL | ACEBUTOLOL,,,,,,no application,Included
+D1613,PYRAZINOIC ACID,98-97-5,NIPZZXUFJPQHNH-UHFFFAOYSA-M,123.091,Active metabolite without application link,False,True,True,D1062,PYRAZINAMIDE,,,,,,no application,Included
+D1620,ESLICARBAZEPINE,104746-04-5,BMPDWHIDQYTSHX-AWEZNQCLSA-N,254.289,Active metabolite without application link,False,True,True,D1621,ESLICARBAZEPINE ACETATE,,,,,,no application,Included
+D1627,M SOFOSBUVIR,1015073-42-3,IPHULAIUXUVCHH-VPCXQMTMSA-J,496.126,Active metabolite without application link,False,True,True,D1626,SOFOSBUVIR,,,,,,no application,Included
+D1633,CEFPODOXIME,80210-62-4,WYUSVOMTXWRGEK-HBWVYFAYSA-M,426.456,Active metabolite without application link,False,True,True,D0985 D1055,CEFPODOXIME PROXETIL | CEFPODOXIME PROXETIL,,,,,,no application,Included
+D1635,CEFAMANDOLE,34444-01-4,OLVCFLKTBJRLHI-AXAPSJFSSA-M,461.505,Active metabolite without application link,False,True,True,D1015,CEFAMANDOLE NAFATE,,,,,,no application,Included
+D1636,DAUNORUBICINOL,28008-55-1,HJEZFVLKJYFNQW-PRFXOSGESA-N,529.542,Active metabolite without application link,False,True,True,D1011,DAUNORUBICIN,,,,,,no application,Included
+D1637,M TETRABENAZINE,85081-18-1,WEQLWGNDNRARGE-BHYGNILZSA-N,319.445,Active metabolite without application link,False,True,True,D0943,TETRABENAZINE,,,,,,no application,Included
+D1638,M TETRABENAZINE,164104-49-8,WEQLWGNDNRARGE-XIRDDKMYSA-N,319.445,Active metabolite without application link,False,True,True,D0943,TETRABENAZINE,,,,,,no application,Included
+D1639,M NELARABINE,72490-81-4,XKMLYUALXHKNFT-FJFJXFQQSA-J,519.149,Active metabolite without application link,False,True,True,D0940,NELARABINE,,,,,,no application,Included
+D1640,M ENTECAVIR,336608-44-7,YMBBDUCQYPKKJK-FXQIFTODSA-J,513.189,Active metabolite without application link,False,True,True,D0936,ENTECAVIR,,,,,,no application,Included
+D1641,M CLOFARABINE,134646-41-6,ILZCVFJUTWHERD-AYQXTPAHSA-J,539.586,Active metabolite without application link,False,True,True,D0925,CLOFARABINE,,,,,,no application,Included
+D1642,M CICLESONIDE,161115-59-9,OXPLANUPKBHPMS-ZXBNPROVSA-N,470.606,Active metabolite without application link,False,True,True,D0923,CICLESONIDE,,,,,,no application,Included
+D1643,TIZOXANIDE,173903-47-4,FDTZUTSGGSRHQF-UHFFFAOYSA-N,265.250,Active metabolite without application link,False,True,True,D0910,NITAZOXANIDE,,,,,,no application,Included
+D1644,ADEFOVIR,106941-25-7,SUPKOOSCJHTBAH-UHFFFAOYSA-L,271.173,Active metabolite without application link,False,True,True,D0904,ADEFOVIR DIPIVOXIL,,,,,,no application,Included
+D1645,M GANCICLOVIR,86761-38-8,OBABDJMYPMAQEP-YFKPBYRVSA-J,491.139,Active metabolite without application link,False,True,True,D0623,GANCICLOVIR,,,,,,no application,Included
+D1646,M GANCICLOVIR,86761-38-8,OBABDJMYPMAQEP-RXMQYKEDSA-J,491.139,Active metabolite without application link,False,True,True,D0623,GANCICLOVIR,,,,,,no application,Included
+D1647,OLMESARTAN,144689-24-7,VTRAEEWXHOVJFV-UHFFFAOYSA-M,445.503,Active metabolite without application link,False,True,True,D0878,OLMESARTAN MEDOXOMIL,,,,,,no application,Included
+D1648,M TRAVOPROST,54276-17-4,WWSWYXNVCBLWNZ-QIZQQNKQSA-M,457.465,Active metabolite without application link,False,True,True,D0872,TRAVOPROST,,,,,,no application,Included
+D1649,M DESLORATADINE,119410-08-1,NDFMTPISBHBIKE-UHFFFAOYSA-N,326.827,Active metabolite without application link,False,True,True,D0865,DESLORATADINE,,,,,,no application,Included
+D1650,CYCLOGUANIL,516-21-2,QMNFFXRFOJIOKZ-UHFFFAOYSA-N,251.721,Active metabolite without application link,False,True,True,D0851,PROGUANIL,,,,,,no application,Included
+D1651,M TEMOZOLOMIDE,3413-72-7,MVBPAIHFZZKRGD-UHFFFAOYSA-N,168.160,Active metabolite without application link,False,True,True,D0842,TEMOZOLOMIDE,,,,,,no application,Included
+D1652,M RIFAPENTINE,79039-56-8,LPUNEQQTZOWCNO-FUWDJGEQSA-N,835.008,Active metabolite without application link,False,True,True,D0841,RIFAPENTINE,,,,,,no application,Included
+D1653,M OXCARBAZEPINE,104746-03-4,BMPDWHIDQYTSHX-CQSZACIVSA-N,254.289,Active metabolite without application link,False,True,True,D0838,OXCARBAZEPINE,,,,,,no application,Included
+D1654,M FLUOROURACIL,134-46-3,HFEKDTCAMMOLQP-RRKCRQDMSA-L,324.157,Active metabolite without application link,False,True,True,D0280,FLUOROURACIL,,,,,,no application,Included
+D1655,M FLUOROURACIL,2710-64-7,YQOCUTDPKPPQGA-RRKCRQDMSA-J,482.099,Active metabolite without application link,False,True,True,D0280,FLUOROURACIL,,,,,,no application,Included
+D1656,M ALBENDAZOLE,54029-12-8,VXTGHWHFYNYFFV-IBGZPJMESA-N,281.337,Active metabolite without application link,False,True,True,D0777,ALBENDAZOLE,,,,,,no application,Included
+D1657,M SIBUTRAMINE,168835-59-4,PLXKZKLXYHLWHR-HNNXBMFYSA-N,265.828,Active metabolite without application link,False,True,True,D0764 D0768,SIBUTRAMINE | SIBUTRAMINE,,,,,,no application,Included
+D1658,M SIBUTRAMINE,168835-59-4,PLXKZKLXYHLWHR-OAHLLOKOSA-N,265.828,Active metabolite without application link,False,True,True,D0764 D0768,SIBUTRAMINE | SIBUTRAMINE,,,,,,no application,Included
+D1659,M SIBUTRAMINE,84467-54-9,WQSACWZKKZPCHN-CQSZACIVSA-N,251.801,Active metabolite without application link,False,True,True,D0764 D0768,SIBUTRAMINE | SIBUTRAMINE,,,,,,no application,Included
+D1660,M SIBUTRAMINE,84467-54-9,WQSACWZKKZPCHN-AWEZNQCLSA-N,251.801,Active metabolite without application link,False,True,True,D0764 D0768,SIBUTRAMINE | SIBUTRAMINE,,,,,,no application,Included
+D1661,M PENCICLOVIR,145839-78-7,KGSIOVLUJYQLKR-LURJTMIESA-J,489.167,Active metabolite without application link,False,True,True,D0766,PENCICLOVIR,,,,,,no application,Included
+D1662,M PENCICLOVIR,145839-78-7,KGSIOVLUJYQLKR-ZCFIWIBFSA-J,489.167,Active metabolite without application link,False,True,True,D0766,PENCICLOVIR,,,,,,no application,Included
+D1663,M CIDOFOVIR,142276-30-0,SZWFTLGNTAKMDI-LURJTMIESA-K,356.144,Active metabolite without application link,False,True,True,D0771,CIDOFOVIR,,,,,,no application,Included
+D1664,M TAZAROTENE,118292-41-4,IQIBKLWBVJPOQO-UHFFFAOYSA-M,322.409,Active metabolite without application link,False,True,True,D0763,TAZAROTENE,,,,,,no application,Included
+D1665,M LATANOPROST,41639-83-2,HNPFPERDNWXAGS-NFVOFSAMSA-M,389.512,Active metabolite without application link,False,True,True,D0761 D1858,LATANOPROST | LATANOPROSTENE BUNOD,,,,,,no application,Included
+D1666,M LAMIVUDINE,143188-53-8,YLEQMGZZMCJKCN-NKWVEPMBSA-J,465.166,Active metabolite without application link,False,True,True,D0754,LAMIVUDINE,,,,,,no application,Included
+D1667,TRANDOLAPRILAT,87679-71-8,AHYHTSYNOHNUSH-HXFGRODQSA-L,400.475,Active metabolite without application link,False,True,True,D0748,TRANDOLAPRIL,,,,,,no application,Included
+D1668,M GEMCITABINE,116371-66-5,FRQISCZGNNXEMD-QPPQHZFASA-K,420.134,Active metabolite without application link,False,True,True,D0745,GEMCITABINE,,,,,,no application,Included
+D1669,M GEMCITABINE,110988-86-8,YMOXEIOKAJSRQX-QPPQHZFASA-J,499.105,Active metabolite without application link,False,True,True,D0745,GEMCITABINE,,,,,,no application,Included
+D1670,M ACYCLOVIR,66341-18-2,AYWLSIKEOSXJLA-UHFFFAOYSA-J,461.113,Active metabolite without application link,False,True,True,D0525,ACYCLOVIR,,,,,,no application,Included
+D1671,M LOSARTAN,124750-92-1,ZEUXAIYYDDCIRX-UHFFFAOYSA-M,435.895,Active metabolite without application link,False,True,True,D0723,LOSARTAN,,,,,,no application,Included
+D1673,MOEXIPRILAT,103775-14-0,LQOFSZAKAWDOEN-SSKFGXFMSA-M,467.542,Active metabolite without application link,False,True,True,D0716,MOEXIPRIL,,,,,,no application,Included
+D1674,M TRAMADOL,144830-14-8,UWJUQVWARXYRCG-UKRRQHHQSA-N,249.354,Active metabolite without application link,False,True,True,D0714 D1675 D1677 D1679,TRAMADOL | TRAMADOL | TRAMADOL | TRAMADOL,,,,,,no application,Included
+D1676,M TRAMADOL,330999-27-4,UWJUQVWARXYRCG-ZFWWWQNUSA-N,249.354,Active metabolite without application link,False,True,True,D0714 D1675 D1677 D1679,TRAMADOL | TRAMADOL | TRAMADOL | TRAMADOL,,,,,,no application,Included
+D1678,M TRAMADOL,144830-15-9,UWJUQVWARXYRCG-DZGCQCFKSA-N,249.354,Active metabolite without application link,False,True,True,D0714 D1675 D1677 D1679,TRAMADOL | TRAMADOL | TRAMADOL | TRAMADOL,,,,,,no application,Included
+D1680,M TRAMADOL,144830-14-8,UWJUQVWARXYRCG-HIFRSBDPSA-N,249.354,Active metabolite without application link,False,True,True,D0714 D1675 D1677 D1679,TRAMADOL | TRAMADOL | TRAMADOL | TRAMADOL,,,,,,no application,Included
+D1681,SPIRAPRILAT,83602-05-5,FMMDBLMCSDRUPA-BPUTZDHNSA-L,436.555,Active metabolite without application link,False,True,True,D0706,SPIRAPRIL,,,,,,no application,Included
+D1682,M CLADRIBINE,106867-30-5,PZCJNHCKXRBBNN-KVQBGUIXSA-J,521.596,Active metabolite without application link,False,True,True,D0701,CLADRIBINE,,,,,,no application,Included
+D1683,M AMIFOSTINE,31098-42-7,YHPLKWQJMAYFCN-UHFFFAOYSA-N,134.248,Active metabolite without application link,False,True,True,D0699,AMIFOSTINE,,,,,,no application,Included
+D1684,M ZALCITABINE,66004-77-1,ARLKCWCREKRROD-POYBYMJQSA-J,447.126,Active metabolite without application link,False,True,True,D0695,ZALCITABINE,,,,,,no application,Included
+D1685,PERINDOPRILAT,95153-31-4,ODAIHABQVKJNIY-PEDHHIEDSA-L,338.404,Active metabolite without application link,False,True,True,D0692,PERINDOPRIL,,,,,,no application,Included
+D1686,M DIDANOSINE,122406-02-4,ZXZIQGYRHQJWSY-NKWVEPMBSA-J,472.136,Active metabolite without application link,False,True,True,D0688,DIDANOSINE,,,,,,no application,Included
+D1687,M FLUDARABINE,74832-57-8,PIOKUWLZUXUBCO-FJFJXFQQSA-J,521.140,Active metabolite without application link,False,True,True,D1688,FLUDARABINE,,,,,,no application,Included
+D1688,FLUDARABINE,21679-14-1,HBUBKKRHXORPQB-FJFJXFQQSA-N,285.235,Active metabolite without application link,False,True,True,D0669,FLUDARABINE PHOSPHATE,,,,,,no application,Included
+D1689,M TICLOPIDINE,750643-90-4,USMWSJLYTXMVJG-LWMSPQMPSA-M,296.799,Active metabolite without application link,False,True,True,D0661,TICLOPIDINE,,,,,,no application,Included
+D1690,M TICLOPIDINE,750643-90-4,USMWSJLYTXMVJG-YLBKJLTLSA-M,296.799,Active metabolite without application link,False,True,True,D0661,TICLOPIDINE,,,,,,no application,Included
+D1691,HALOBETASOL,98651-66-2,LEHFPXVYPMWYQD-XHIJKXOTSA-N,428.903,Active metabolite without application link,False,True,True,D0660,HALOBETASOL PROPIONATE,,,,,,no application,Included
+D1692,FOSINOPRILAT,95399-71-6,WOIWWYDXDVSWAZ-RTWAWAEBSA-M,434.493,Active metabolite without application link,False,True,True,D0653,FOSINOPRIL,,,,,,no application,Included
+D1693,M CLOMIPRAMINE,303-48-0,VPIXQGUBUKFLRF-UHFFFAOYSA-N,300.833,Active metabolite without application link,False,True,True,D0650,CLOMIPRAMINE,,,,,,no application,Included
+D1694,RAMIPRILAT,87269-97-4,KEDYTOTWMPBSLG-HILJTLORSA-L,386.448,Active metabolite without application link,False,True,True,D0649,RAMIPRIL,,,,,,no application,Included
+D1695,QUINAPRILAT,82768-85-2,FLSLEGPOVLMJMN-YSSFQJQWSA-L,408.454,Active metabolite without application link,False,True,True,D0647,QUINAPRIL,,,,,,no application,Included
+D1696,BENAZEPRILAT,86541-78-8,MADRIHWFJGRSBP-ROUUACIJSA-L,394.427,Active metabolite without application link,False,True,True,D0643,BENAZEPRIL,,,,,,no application,Included
+D1697,M SIMVASTATIN,121009-77-6,XWLXKKNPFMNSFA-HGQWONQESA-M,435.581,Active metabolite without application link,False,True,True,D0631,SIMVASTATIN,,,,,,no application,Included
+D1698,DIMESNA,16208-51-8,BYUKOOOZTSTOOH-UHFFFAOYSA-N,282.386,Active metabolite without application link,False,True,True,D0630,MESNA,,,,,,no application,Included
+D1699,M LOVASTATIN,75225-51-3,QLJODMDSTUBWDW-BXMDZJJMSA-M,421.554,Active metabolite without application link,False,True,True,D0616,LOVASTATIN,,,,,,no application,Included
+D1700,M NABUMETONE,23981-47-7,PHJFLPMVEFKEPL-UHFFFAOYSA-M,215.228,Active metabolite without application link,False,True,True,D0611,NABUMETONE,,,,,,no application,Included
+D1701,M MISOPROSTOL,259218-79-6,CNWGPXZGIIOYDL-AGRNYGATSA-M,367.506,Active metabolite without application link,False,True,True,D0577 D0580,MISOPROSTOL | MISOPROSTOL,,,,,,no application,Included
+D1705,M FLUTAMIDE,52806-53-8,YPQLFJODEKMJEF-UHFFFAOYSA-N,292.213,Active metabolite without application link,False,True,True,D0519,FLUTAMIDE,,,,,,no application,Included
+D1706,M MINOXIDIL,83701-22-8,DHVJQUFZGZOFFY-PKNBQFBNSA-N,289.317,Active metabolite without application link,False,True,True,D0490,MINOXIDIL,,,,,,no application,Included
+D1707,M TAMOXIFEN,31750-48-8,NYDCDZSEEAUOHN-IZHYLOQSSA-N,357.497,Active metabolite without application link,False,True,True,D0473,TAMOXIFEN,,,,,,no application,Included
+D1708,M SULINDAC,49627-27-2,LFWHFZJPXXOYNR-MFOYZWKCSA-M,339.411,Active metabolite without application link,False,True,True,D0468,SULINDAC,,,,,,no application,Included
+D1709,M DIAZEPAM,1088-11-5,AKPLHCDWDRPJGD-UHFFFAOYSA-N,270.719,Active metabolite without application link,False,True,True,D0324 D0415 D0451 D1226 D1228,DIAZEPAM | PRAZEPAM | HALAZEPAM | CLORAZEPATE | CLORAZEPATE,,,,,,no application,Included
+D1716,TEDIZOLID,856866-72-3,XFALPSLJIHVRKE-GFCCVEGCSA-N,370.344,Active metabolite without application link,False,True,True,D1717,TEDIZOLID PHOSPHATE,,,,,,no application,Included
+D1747,M DOXEPIN,67035-76-1,HVKCEFHNSNZIHO-MHWRWJLKSA-N,265.356,Active metabolite without application link,False,True,True,D0388 D1749,DOXEPIN | DOXEPIN,,,,,,no application,Included
+D1748,M DOXEPIN,58534-46-6,HVKCEFHNSNZIHO-YBEGLDIGSA-N,265.356,Active metabolite without application link,False,True,True,D0388 D1749,DOXEPIN | DOXEPIN,,,,,,no application,Included
+D1750,M CYTARABINE,13191-15-6,PCDQPRRSZKQHHS-CCXZUQQUSA-J,479.124,Active metabolite without application link,False,True,True,D0387,CYTARABINE,,,,,,no application,Included
+D1751,M FLURAZEPAM,2886-65-9,UVCOILFBWYKHHB-UHFFFAOYSA-N,288.709,Active metabolite without application link,False,True,True,D0381,FLURAZEPAM,,,,,,no application,Included
+D1752,M CARBAMAZEPINE,36507-30-9,ZRWWEEVEIOGMMT-OKILXGFUSA-N,252.273,Active metabolite without application link,False,True,True,D0377,CARBAMAZEPINE,,,,,,no application,Included
+D1754,M CLOFIBRATE,882-09-7,TXCGAZHTZHNUAI-UHFFFAOYSA-M,213.640,Active metabolite without application link,False,True,True,D0362,CLOFIBRATE,,,,,,no application,Included
+D1755,M ALLOPURINOL,2465-59-0,HXNFUBHNUDHIGC-UHFFFAOYSA-N,152.113,Active metabolite without application link,False,True,True,D0359,ALLOPURINOL,,,,,,no application,Included
+D1756,M NALIDIXIC ACID,3759-18-0,FRJDYPGZHOEEKU-UHFFFAOYSA-M,247.230,Active metabolite without application link,False,True,True,D0339,NALIDIXIC ACID,,,,,,no application,Included
+D1757,M ACETOHEXAMIDE,968-80-9,VQDAEOYLIBGCHE-NSHDSACASA-N,326.418,Active metabolite without application link,False,True,True,D0327,ACETOHEXAMIDE,,,,,,no application,Included
+D1758,M ACETOHEXAMIDE,220948-25-4,VQDAEOYLIBGCHE-LLVKDONJSA-N,326.418,Active metabolite without application link,False,True,True,D0327,ACETOHEXAMIDE,,,,,,no application,Included
+D1759,M THIOGUANINE,15867-02-4,BPZXYEUJBFHASJ-UUOKFMHZSA-L,377.275,Active metabolite without application link,False,True,True,D0295,THIOGUANINE,,,,,,no application,Included
+D1762,M METHSUXIMIDE,39122-10-6,UDESUGJZUFALAM-LLVKDONJSA-N,189.214,Active metabolite without application link,False,True,True,D0187 D0194,METHSUXIMIDE | METHSUXIMIDE,,,,,,no application,Included
+D1763,M METHSUXIMIDE,39122-11-7,UDESUGJZUFALAM-NSHDSACASA-N,189.214,Active metabolite without application link,False,True,True,D0187 D0194,METHSUXIMIDE | METHSUXIMIDE,,,,,,no application,Included
+D1770,M ASPIRIN,69-72-7,YGSDEFSMJLZEOE-UHFFFAOYSA-M,137.114,Active metabolite without application link,False,True,True,D0084 D1435,ASPIRIN | METHYL SALICYLATE,,,,,,no application,Included
+D1771,CORTISONE,53-06-5,MFYSYFVPBJMHGN-ZPOLXVRWSA-N,360.450,Active metabolite without application link,False,True,True,D0082,CORTISONE ACETATE,,,,,,no application,Included
+D1772,M AMODIAQUINE,79352-78-6,VRXFDHAGFYWGHT-UHFFFAOYSA-N,327.815,Active metabolite without application link,False,True,True,D0061,AMODIAQUINE,,,,,,no application,Included
+D1773,M TRIMETHADIONE,695-53-4,JYJFNDQBESEHJQ-UHFFFAOYSA-N,129.115,Active metabolite without application link,False,True,True,D0032,TRIMETHADIONE,,,,,,no application,Included
+D1788,ISAVUCONAZOLE,241479-67-4,DDFOUSQFMYRUQK-RCDICMHDSA-N,437.475,Active metabolite without application link,False,True,True,D1787,ISAVUCONAZONIUM,,,,,,no application,Included
+D1790,M SACUBITRIL,149709-44-4,DOBNVUFHFMVMDB-BEFAXECRSA-L,381.428,Active metabolite without application link,False,True,True,D1789,SACUBITRIL,,,,,,no application,Included
+D1791,DESOXYCORTICOSTERONE,64-85-7,ZESRJSPZRDMNHY-YFWFAHHUSA-N,330.468,Active metabolite without application link,False,True,True,D0005 D0006,DESOXYCORTICOSTERONE ACETATE | DESOXYCORTICOSTERONE PIVALATE,,,,,,no application,Included
+D1795,M CARIPRAZINE,839712-15-1,WMQLLTKSISGWHQ-WKILWMFISA-N,413.393,Active metabolite without application link,False,True,True,D1794,CARIPRAZINE,,,,,,no application,Included
+D1796,M CARIPRAZINE,839712-25-3,UMTWXZNVNBBFLC-SHTZXODSSA-N,399.366,Active metabolite without application link,False,True,True,D1794,CARIPRAZINE,,,,,,no application,Included
+D1798,LEUCOMETHYLENE BLUE,613-11-6,QTWZICCBKBYHDM-UHFFFAOYSA-N,285.416,Active metabolite without application link,False,True,True,D1797,METHYLENE BLUE,,,,,,no application,Included
+D1803,M PIMAVANSERIN,639863-77-7,CJAUQHPXNICIJI-UHFFFAOYSA-N,413.537,Active metabolite without application link,False,True,True,D1802,PIMAVANSERIN,,,,,,no application,Included
+D1807,M SELEXIPAG,475086-28-3,LMFFHJRXWFWVSH-UHFFFAOYSA-N,418.541,Active metabolite without application link,False,True,True,D1806,SELEXIPAG,,,,,,no application,Included
+D1814,URIDINE,58-96-8,DRTQHJPVMGBUCF-XVFCMESISA-N,244.203,Active metabolite without application link,False,True,True,D1813,URIDINE TRIACETATE,,,,,,no application,Included
+D1820,IXAZOMIB,1072833-77-2,MXAYKZJJDUDWDS-LBPRGKRZSA-N,361.034,Active metabolite without application link,False,True,True,D1821,IXAZOMIB CITRATE,,,,,,no application,Included
+D1829,M MIDOSTAURIN,740816-86-8,PXOCRDZEEXVZQC-AFUPZKSLSA-N,556.622,Active metabolite without application link,False,True,True,D1828,MIDOSTAURIN,,,,,,no application,Included
+D1830,M MIDOSTAURIN,179237-49-1,ZZSBPGIGIUFJRA-AKIDMACVSA-N,586.648,Active metabolite without application link,False,True,True,D1828,MIDOSTAURIN,,,,,,no application,Included
+D1839,M DEFLAZACORT,13649-57-5,KENSGCYKTRNIST-RVUAFKSESA-N,399.487,Active metabolite without application link,False,True,True,D1838,DEFLAZACORT,,,,,,no application,Included
+D1842,TELOTRISTAT,1033805-28-5,NCLGDOBQAWBXRA-PGRDOPGGSA-M,545.929,Active metabolite without application link,False,True,True,D1843,TELOTRISTAT ETHYL,,,,,,no application,Included
+D1849,M VALBENAZINE,3466-75-9,WEQLWGNDNRARGE-DJIMGWMZSA-N,319.445,Active metabolite without application link,False,True,True,D1848,VALBENAZINE,,,,,,no application,Included
+D1852,M MIDOSTAURIN,179237-49-1,ZZSBPGIGIUFJRA-ZFQVYDAQSA-N,586.648,Active metabolite without application link,False,True,True,D1828,MIDOSTAURIN,,,,,,no application,Included
+D1861,M NETARSUDIL,1254032-16-0,LTXBFJFJUIJOQE-GOSISDBHSA-N,321.380,Active metabolite without application link,False,True,True,D1860,NETARSUDIL,,,,,,no application,Included
+D1868,M FOSTAMATINIB,841290-80-0,NHHQJBCNYHBUSI-UHFFFAOYSA-N,470.461,Active metabolite without application link,False,True,True,D1867,FOSTAMATINIB,,,,,,no application,Included
+D1884,M APALUTAMIDE,1332391-11-3,BAANHOAPFBHUDX-UHFFFAOYSA-N,463.416,Active metabolite without application link,False,True,True,D1883,APALUTAMIDE,,,,,,no application,Included
+D1891,M TRICLABENDAZOLE,100648-13-3,GABQPFWIQFRJSE-JOCHJYFZSA-N,375.664,Active metabolite without application link,False,True,True,D1890,TRICLABENDAZOLE,,,,,,no application,Included
+D1892,M TRICLABENDAZOLE,106791-37-1,ZEIHWBIRYIXBSV-UHFFFAOYSA-N,391.663,Active metabolite without application link,False,True,True,D1890,TRICLABENDAZOLE,,,,,,no application,Included
+D1903,M CANNABIDIOL,50725-17-2,ZELUXPWDPVXUEI-ZWKOTPCHSA-N,330.468,Active metabolite without application link,False,True,True,D1902,CANNABIDIOL,,,,,,no application,Included
+D1910,M REVEFENACIN,909800-36-8,ZVPVPYWMFMUFEZ-UHFFFAOYSA-M,597.736,Active metabolite without application link,False,True,True,D1909,REVEFENACIN,,,,,,no application,Included
+D1914,BALOXAVIR,1985605-59-1,FIDLLEYNNRGVFR-CTNGQTDRSA-N,483.496,Active metabolite without application link,False,True,True,D1913,BALOXAVIR MARBOXIL,,,,,,no application,Included
+D1937,M OZANIMOD,2251699-84-8,FZQFRQWSHVIYID-UHFFFAOYSA-N,359.385,Active metabolite without application link,False,True,True,D1936,OZANIMOD,,,,,,no application,Included
+D1938,M OZANIMOD,1306760-61-1,KOBRJNRHIIDYMK-GOSISDBHSA-N,361.401,Active metabolite without application link,False,True,True,D1936,OZANIMOD,,,,,,no application,Included
+D1939,M OZANIMOD,1306760-60-0,KOBRJNRHIIDYMK-SFHVURJKSA-N,361.401,Active metabolite without application link,False,True,True,D1936,OZANIMOD,,,,,,no application,Included
+D1956,M DAROLUTAMIDE,1297537-33-7,GMBPVBVTPBWIKC-NSHDSACASA-N,396.838,Active metabolite without application link,False,True,True,D1954 D1955,DAROLUTAMIDE | DAROLUTAMIDE,,,,,,no application,Included
+D1959,M FENFLURAMINE,1886-26-6,MLBHFBKZUPLWBD-ZETCQYMHSA-N,203.207,Active metabolite without application link,False,True,True,D1957 D1958,FENFLURAMINE | FENFLURAMINE,,,,,,no application,Included
+D1960,M FENFLURAMINE,1886-26-6,MLBHFBKZUPLWBD-SSDOTTSWSA-N,203.207,Active metabolite without application link,False,True,True,D1957 D1958,FENFLURAMINE | FENFLURAMINE,,,,,,no application,Included
+D1970,M ENTRECTINIB,1108743-80-1,SKXAZUOZHANICG-UHFFFAOYSA-N,546.622,Active metabolite without application link,False,True,True,D1969,ENTRECTINIB,,,,,,no application,Included
+D1977,TEMSAVIR,701213-36-7,QRPZBKAMSFHVRW-UHFFFAOYSA-N,473.493,Active metabolite without application link,False,True,True,D1976,FOSTEMSAVIR,,,,,,no application,Included
+D1985,M TRIHEPTANOIN,7563-37-3,MNWFXJYAOYHMED-UHFFFAOYSA-M,129.179,Active metabolite without application link,False,True,True,D1984,TRIHEPTANOIN,,,,,,no application,Included
+D1989,M SELUMETINIB,606143-88-8,UBEOBEUUUKHITB-UHFFFAOYSA-N,443.660,Active metabolite without application link,False,True,True,D1988,SELUMETINIB,,,,,,no application,Included
+D1991,M RIPRETINIB,1442473-09-7,PJDJAGXXRLBUSZ-UHFFFAOYSA-N,496.340,Active metabolite without application link,False,True,True,D1990,RIPRETINIB,,,,,,no application,Included
+D2025,M REMDESIVIR,1191237-69-0,BRDWIEOJOWJCLU-LTGWCKQJSA-N,291.267,Active metabolite without application link,False,True,True,D2024,REMDESIVIR,,,,,,no application,Included
+D2031,M ABROCITINIB,2744171-53-5,BSUGLFPZGXUNCS-MXWKQRLJSA-N,339.421,Active metabolite without application link,False,True,True,D2030,ABROCITINIB,,,,,,no application,Included
+D2032,M ABROCITINIB,2744171-52-4,BSUGLFPZGXUNCS-GARJFASQSA-N,339.421,Active metabolite without application link,False,True,True,D2030,ABROCITINIB,,,,,,no application,Included
+D2035,M FEXINIDAZOLE,62351-99-9,HBDLZYHJBXDDJM-HXUWFJFHSA-N,295.320,Active metabolite without application link,False,True,True,D2034,FEXINIDAZOLE,,,,,,no application,Included
+D2036,M FEXINIDAZOLE,64570-18-9,YMIAMMYJWRZXIX-UHFFFAOYSA-N,311.319,Active metabolite without application link,False,True,True,D2034,FEXINIDAZOLE,,,,,,no application,Included
+D2047,M MOBOCERTINIB,1847462-25-2,MRBXRYTXQWBQSS-UHFFFAOYSA-N,571.682,Active metabolite without application link,False,True,True,D2046,MOBOCERTINIB,,,,,,no application,Included
+D2048,M MOBOCERTINIB,1847461-70-4,XZYDWQZDBVGQOH-UHFFFAOYSA-N,571.682,Active metabolite without application link,False,True,True,D2046,MOBOCERTINIB,,,,,,no application,Included
+D2061,M DEUCRAVACITINIB,1609393-48-7,XBCNGNFFOGQNGK-FIBGUPNXSA-N,411.440,Active metabolite without application link,False,True,True,D2060,DEUCRAVACITINIB,,,,,,no application,Included
+D2063,OMIDENEPAG,1187451-41-7,YHGSTSNEOJUIRN-UHFFFAOYSA-M,477.526,Active metabolite without application link,False,True,True,D2062,OMIDENEPAG ISOPROPYL,,,,,,no application,Included
+D2085,M GEPIRONE,477930-33-9,BXIVMLSVUJVOQG-MRXNPFEDSA-N,375.473,Active metabolite without application link,False,True,True,D2084,GEPIRONE,DISCONTINUED,,,,,no application,Included
+D2086,M GEPIRONE,20980-22-7,MRBFGEHILMYPTF-UHFFFAOYSA-N,164.212,Active metabolite without application link,False,True,True,D2084,GEPIRONE,DISCONTINUED,,,,,no application,Included
+D2089,M GEPIRONE,477930-32-8,BXIVMLSVUJVOQG-INIZCTEOSA-N,375.473,Active metabolite without application link,False,True,True,D2084,GEPIRONE,DISCONTINUED,,,,,no application,Included
+D2096,M MOMELOTINIB,1841094-23-2,GCOZTZVZABCZPR-UHFFFAOYSA-N,428.452,Active metabolite without application link,False,True,True,D2095,MOMELOTINIB,,,,,,no application,Included
+D2099,M QUIZARTINIB,1225542-12-0,BDDKOCILLICHON-UHFFFAOYSA-N,576.679,Active metabolite without application link,False,True,True,D2098,QUIZARTINIB,,,,,,no application,Included
+D2112,CEFTOBIPROLE,209467-52-7,VOAZJEPQLGBXGO-SDAWRPRTSA-M,533.572,Active metabolite without application link,False,True,True,D2111,CEFTOBIPROLE MEDOCARIL,,,,,,no application,Included
+D2118,M ELAFIBRANOR,1000334-85-9,GJQQFDFMSNAWEF-UHFFFAOYSA-M,385.505,Active metabolite without application link,False,True,True,D2115,ELAFIBRANOR,,,,,,no application,Included
+D2119,M AZACITIDINE,2226-74-6,KFILMUPGQGKFKE-KVTDHHQDSA-J,480.112,Active metabolite without application link,False,True,True,D1073,AZACITIDINE,,,,,,no application,Included
+D2129,M ACECLIDINE,34583-34-1,IVLICPVPXWEGCA-ZETCQYMHSA-N,127.187,Active metabolite without application link,False,True,True,D2127 D2128,ACECLIDINE | ACECLIDINE,,,,,,no application,Included
+D2130,M ACECLIDINE,25333-42-0,IVLICPVPXWEGCA-SSDOTTSWSA-N,127.187,Active metabolite without application link,False,True,True,D2127 D2128,ACECLIDINE | ACECLIDINE,,,,,,no application,Included
+D2136,M TREOSULFAN,30031-63-1,RWHFAHDZGBOUSK-WHFBIAKZSA-N,182.197,Active metabolite without application link,False,True,True,D2120,TREOSULFAN,,,,,,no application,Included
+D2137,M TREOSULFAN,30031-64-2,ZFIVKAOQEXOYFY-IMJSIDKUSA-N,86.090,Active metabolite without application link,False,True,True,D2120,TREOSULFAN,,,,,,no application,Included
+D2138,M LANDIOLOL,190601-22-0,VZVQHRFHVTZVSV-INIZCTEOSA-M,394.448,Active metabolite without application link,False,True,True,D2123,LANDIOLOL,,,,,,no application,Included
+D2140,SULOPENEM,120788-07-0,FLSUCZWOEMTFAQ-PRBGKLEPSA-M,348.447,Active metabolite without application link,False,True,True,D2139,SULOPENEM ETZADROXIL,,,,,,no application,Included
+D2165,TEBIPENEM,161715-21-5,GXXLUDOKHXEFBQ-YJFSRANCSA-M,382.487,Active metabolite without application link,False,True,True,D2164,TEBIPENEM PIVOXIL,,,,,,no application,Included
+D2192,M ELINZANETANT,3055971-14-4,VQMLHMMULUJBBL-DQEYMECFSA-N,684.653,Active metabolite without application link,False,True,True,D2173 D2193 D2194,ELINZANETANT | M ELINZANETANT | M ELINZANETANT,,,,,,no application,Included
+D2193,M ELINZANETANT,3055971-15-5,PQZUNNBHZVDVLK-NDIVSWGXSA-N,684.653,Active metabolite without application link,False,True,True,D2173 D2192 D2194,ELINZANETANT | M ELINZANETANT | M ELINZANETANT,,,,,,no application,Included
+D2194,M ELINZANETANT,3055971-15-5,PQZUNNBHZVDVLK-MOMDTQCHSA-N,684.653,Active metabolite without application link,False,True,True,D2173 D2192 D2193,ELINZANETANT | M ELINZANETANT | M ELINZANETANT,,,,,,no application,Included
+D2195,M ELINZANETANT,3055971-16-6,MVTVWQSUMLFIGE-NDIVSWGXSA-N,700.652,Active metabolite without application link,False,True,True,D2173 D2192 D2193 D2194,ELINZANETANT | M ELINZANETANT | M ELINZANETANT | M ELINZANETANT,,,,,,no application,Included
+D2196,M ELINZANETANT,3055971-16-6,MVTVWQSUMLFIGE-MOMDTQCHSA-N,700.652,Active metabolite without application link,False,True,True,D2173 D2192 D2193 D2194,ELINZANETANT | M ELINZANETANT | M ELINZANETANT | M ELINZANETANT,,,,,,no application,Included
+D2197,M ILOPERIDONE,475110-48-6,AXUKEZOJOPXXTB-UHFFFAOYSA-M,427.452,Active metabolite without application link,False,True,True,D2185,MILSAPERIDONE,,,,,,no application,Included
